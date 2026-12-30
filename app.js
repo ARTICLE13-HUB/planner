@@ -6,7 +6,8 @@ const FOODS={'Куриная грудка':[165,31,3.6,0,.1,1,29,256],'Говя�
 'Банан':[89,1.1,.3,23,0,.3,27,358],'Яблоко':[52,.3,.2,14,0,.1,5,107],'Хлеб':[250,9,3,48,0,2.5,50,200],'Помидор':[18,.9,.2,3.9,0,.3,11,237],'Огурец':[15,.7,.1,3.6,0,.3,13,147],'Масло оливковое':[884,0,100,0,0,.6,0,1]};
 const BASE={"🥩 Мясо и птица": "Куриное бедро,185,21,11,0;Куриный фарш,143,17,8,0;Индейка филе,115,24,1.5,0;Свинина,259,17,21,0;Фарш говяжий,254,17,20,0;Печень куриная,119,17,5,1;Сосиски,266,11,24,2;Колбаса докторская,257,13,22,1.5;Ветчина,145,18,8,1;Бекон,541,37,42,1", "🐟 Рыба": "Минтай,72,16,1,0;Треска,82,18,.7,0;Горбуша,142,20,6.5,0;Скумбрия,205,19,14,0;Тунец консервированный,116,26,1,0;Сельдь,158,18,9,0;Креветки,99,24,.3,0;Крабовые палочки,95,6,1,15", "🥛 Молочное": "Кефир 1%,40,3,1,4;Йогурт натуральный,60,4,3,4.7;Греческий йогурт,73,9,2,4;Творог обезжиренный,71,16,.5,2;Сметана 15%,162,2.6,15,3.6;Сливки 10%,118,3,10,4;Сыр твёрдый,356,25,28,1;Моцарелла,280,28,17,3;Фета,264,14,21,4;Масло сливочное,717,.9,81,.1", "🌾 Крупы и хлеб": "Макароны (сухие),371,13,1.5,75;Булгур (сухой),342,12,1.3,76;Киноа (сухая),368,14,6,64;Перловка (сухая),354,10,1.2,78;Пшено (сухое),378,11,4,73;Мука пшеничная,364,10,1,76;Хлеб ржаной,259,8.5,3.3,48;Лаваш,275,9,1.2,56;Хлебцы,366,11,3,73;Гранола,471,10,20,64", "🫘 Бобовые": "Чечевица (сухая),353,25,1,60;Фасоль консервированная,99,7,.5,17;Нут (сухой),364,19,6,61;Горошек консервированный,69,4,.4,12;Кукуруза консервированная,86,3,1.2,19;Тофу,76,8,4.8,1.9", "🥦 Овощи и грибы": "Лук,40,1.1,.1,9;Морковь,41,.9,.2,10;Капуста,25,1.3,.1,6;Брокколи,34,2.8,.4,7;Цветная капуста,25,1.9,.3,5;Перец болгарский,31,1,.3,6;Кабачок,17,1.2,.3,3;Баклажан,25,1,.2,6;Свёкла,43,1.6,.2,10;Тыква,26,1,.1,7;Шпинат,23,2.9,.4,3.6;Салат,15,1.4,.2,2.9;Чеснок,149,6,.5,33;Шампиньоны,22,3.1,.3,3.3;Квашеная капуста,19,.9,.1,4", "🍓 Фрукты и ягоды": "Апельсин,47,.9,.1,12;Мандарин,53,.8,.3,13;Груша,57,.4,.1,15;Киви,61,1.1,.5,15;Виноград,69,.7,.2,18;Клубника,32,.7,.3,8;Черника,57,.7,.3,14;Лимон,29,1.1,.3,9;Авокадо,160,2,15,9;Финики,282,2.5,.4,75;Курага,241,3.4,.5,63;Изюм,299,3,.5,79", "🥜 Орехи и прочее": "Грецкий орех,654,15,65,14;Миндаль,579,21,50,22;Арахис,567,26,49,16;Арахисовая паста,588,25,50,20;Семечки,584,21,51,20;Мёд,304,.3,0,82;Сахар,387,0,0,100;Тёмный шоколад,546,5,31,61;Масло подсолнечное,884,0,100,0;Майонез,680,1,75,.6;Кетчуп,101,1.7,.1,25;Соевый соус,53,8,.6,5", "🍲 Готовые блюда": "Гречка варёная,110,4,1,21;Рис варёный,130,2.7,.3,28;Макароны варёные,158,6,.9,31;Борщ,49,2.2,2,6;Щи,32,1.5,1.5,3.5;Куриный суп,36,3,1.5,2.5;Плов,190,7,9,21;Пельмени,248,12,12,23;Вареники с картошкой,148,4,3,27;Котлета домашняя,250,15,17,9;Оливье,198,5,16,8;Винегрет,77,1.6,4,8;Сырники,220,14,10,18;Блины,233,6,12,26;Пицца,266,11,10,33;Шаурма,215,11,11,19"};
 const CATS={'Из моего списка':['Куриная грудка','Говядина нежирная','Яйца куриные','Овсянка (сухая)','Гречка (сухая)','Рис (сухой)','Картофель','Лосось','Творог 5%','Молоко 2,5%','Банан','Яблоко','Хлеб','Помидор','Огурец','Масло оливковое']};
-for(const [cat,str] of Object.entries(BASE))CATS[cat]=str.split(';').map(x=>{const [n,...v]=x.split(',');FOODS[n]=[...v.map(Number),0,0,0,0];return n});
+const MORE={"🥩 Мясо и птица": "Куриные крылья,222,19,16,0;Куриное филе варёное,153,30,3,0;Утка,337,19,28,0;Баранина,294,25,21,0;Телятина,172,24,8,0;Кролик,183,21,11,0;Печень говяжья,135,20,3.6,4;Сердце куриное,153,16,9,1;Шашлык свиной,280,23,21,1;Стейк говяжий,250,26,16,0;Сало,797,2.4,89,0;Колбаса копчёная,455,17,42,1;Салями,378,22,31,2;Буженина,233,15,19,0;Тушёнка говяжья,232,17,18,0;Нагетсы,296,15,19,16", "🐟 Рыба": "Сёмга слабосолёная,202,23,12,0;Форель,148,21,7,0;Карп,127,18,6,0;Щука,84,18,1,0;Судак,84,18,1,0;Камбала,90,16,3,0;Хек,86,17,2,0;Кальмар,92,18,1.4,3;Мидии,86,12,2,4;Икра красная,263,32,14,1;Шпроты,363,17,32,0;Сардины в масле,208,25,11,0;Роллы,150,6,4,23", "🥛 Молочное": "Молоко 3,2%,60,2.9,3.2,4.7;Молоко 1,5%,44,2.9,1.5,4.8;Ряженка 4%,67,2.8,4,4.2;Простокваша,59,3,3.2,4.1;Творог 9%,159,17,9,2;Сырок глазированный,407,8.5,27,32;Йогурт фруктовый,95,3.5,3,13;Сметана 20%,206,2.8,20,3.2;Сгущёнка,320,7,8.5,56;Сыр плавленый,257,17,19,4;Брынза,260,18,20,1;Пармезан,392,36,26,3;Мороженое пломбир,227,3.5,15,20;Протеин сывороточный,380,75,6,8", "🌾 Крупы и хлеб": "Манка (сухая),360,13,1,73;Ячневая крупа (сухая),324,10,1.3,66;Кускус (сухой),376,13,.6,77;Хлопья кукурузные,357,7,.4,84;Мюсли,352,10,6,66;Батон,262,7.5,3,51;Хлеб цельнозерновой,247,13,3.4,41;Булочка сдобная,339,8,9,55;Круассан,406,8,21,46;Сушки,339,11,1.3,71;Печенье овсяное,437,6.5,14,71;Печенье,417,7.5,10,74;Пряники,366,6,5,75;Гречневая лапша,336,14,1,71;Крахмал,343,0,0,85", "🫘 Бобовые": "Горох (сухой),298,21,2,49;Фасоль (сухая),298,21,2,47;Соя (сухая),381,35,17,17;Хумус,166,8,10,14;Чечевица варёная,116,9,.4,20;Фасоль стручковая,31,1.8,.2,7", "🥦 Овощи и грибы": "Редис,16,.7,.1,3.4;Зелень (укроп петрушка),40,3,.6,7;Лук зелёный,32,1.8,.2,7;Сельдерей,16,.7,.2,3;Пекинская капуста,16,1.2,.2,3;Брюссельская капуста,43,3.4,.3,9;Помидоры черри,18,.9,.2,3.9;Огурцы солёные,11,.8,.1,1.7;Оливки,115,.8,11,6;Батат,86,1.6,.1,20;Белые грибы,34,3.7,1.7,1;Вешенки,33,3.3,.4,6;Кабачковая икра,119,1.9,9,8;Корейская морковь,134,1.2,9,12", "🍓 Фрукты и ягоды": "Персик,39,.9,.3,10;Абрикос,48,1.4,.4,11;Слива,46,.7,.3,11;Черешня,63,1.1,.2,16;Малина,52,1.2,.7,12;Смородина,56,1.4,.4,14;Арбуз,30,.6,.2,8;Дыня,34,.8,.2,8;Ананас,50,.5,.1,13;Манго,60,.8,.4,15;Гранат,83,1.7,1.2,19;Хурма,70,.6,.2,19;Грейпфрут,42,.8,.1,11;Клюква,46,.4,.1,12;Чернослив,240,2.2,.4,64", "🥜 Орехи и прочее": "Кешью,553,18,44,30;Фундук,628,15,61,17;Фисташки,560,20,45,28;Кокосовая стружка,660,7,65,24;Молочный шоколад,535,8,30,59;Конфеты шоколадные,500,5,28,57;Вафли,510,6,28,60;Торт,380,5,20,46;Халва,523,12,30,54;Варенье,263,.4,.1,65;Ореховая паста сладкая,539,6,31,58;Чипсы,536,7,35,53;Сухарики,390,11,12,62;Горчица,143,7,6,14;Томатная паста,82,4,.5,19;Сок апельсиновый,45,.7,.2,10;Кола,42,0,0,11;Квас,27,.2,0,6;Компот,60,.2,0,15;Кофе с молоком,58,2,2,8;Чай с сахаром,28,0,0,7;Пиво,43,.5,0,3.6;Энергетик,45,0,0,11", "🍲 Готовые блюда": "Яичница,196,13,15,1;Омлет,154,11,11,2;Каша овсяная на молоке,102,3.2,4,14;Каша манная,98,3,3,15;Картофельное пюре,106,2,4,15;Картофель жареный,192,3,10,23;Картофель фри,312,3.4,15,41;Гречка с мясом,160,10,6,17;Рис с курицей,150,10,4,19;Макароны по-флотски,220,10,10,23;Гуляш,150,13,9,4;Тефтели,190,11,11,12;Голубцы,120,7,7,8;Перец фаршированный,100,6,5,9;Курица жареная,250,26,16,0;Отбивная свиная,305,20,21,9;Рыба жареная,190,17,11,6;Солянка,70,5,4,3;Окрошка,60,2.5,3,6;Гороховый суп,66,4,2,9;Лапша куриная,48,3,1.5,6;Сельдь под шубой,208,8,17,6;Цезарь с курицей,190,12,13,7;Крабовый салат,180,6,12,12;Хачапури,290,12,13,31;Беляш,305,11,17,27;Чебурек,278,9,15,28;Пирожок с капустой,235,6,9,33;Бургер,265,13,12,26;Хот-дог,290,10,17,25;Манты,220,11,10,22;Хинкали,235,11,12,21;Бутерброд с колбасой,290,11,16,26;Бутерброд с сыром,320,12,18,28;Запеканка творожная,180,13,7,17"};
+for(const src of [BASE,MORE])for(const [cat,str] of Object.entries(src))CATS[cat]=(CATS[cat]||[]).concat(str.split(';').map(x=>{const p=x.split(','),v=p.splice(-4),n=p.join(',');FOODS[n]=[...v.map(Number),0,0,0,0];return n}));
 const RECIPES=[["🍳", "Омлет с помидорами", 15, [["Яйца куриные", 165], ["Молоко 2,5%", 50], ["Помидор", 100], ["Масло оливковое", 5]], "Взбейте яйца с молоком, вылейте на помидоры, готовьте под крышкой 7 минут."], ["🥪", "Яичница с тостом", 10, [["Яйца куриные", 110], ["Хлеб", 60], ["Помидор", 100]], "Поджарьте яйца, подсушите хлеб, добавьте помидор."], ["🥣", "Овсянка с бананом", 10, [["Овсянка (сухая)", 60], ["Молоко 2,5%", 200], ["Банан", 100]], "Сварите овсянку на молоке 5 минут, сверху банан."], ["🥞", "Банановые блинчики", 15, [["Банан", 100], ["Яйца куриные", 110], ["Овсянка (сухая)", 30]], "Разомните всё вместе и жарьте небольшие блинчики."], ["🧀", "Сырники", 25, [["Творог 5%", 200], ["Яйца куриные", 55], ["Мука пшеничная", 30], ["Масло подсолнечное", 10]], "Замесите, сформуйте, обжарьте по 4 минуты с каждой стороны."], ["🍨", "Творог с ягодами", 5, [["Творог 5%", 200], ["Клубника", 100], ["Мёд", 10]], "Смешайте в миске."], ["🥤", "Протеиновый смузи", 5, [["Кефир 1%", 250], ["Банан", 100], ["Творог обезжиренный", 100]], "Взбейте блендером."], ["🍗", "Курица с гречкой", 30, [["Куриная грудка", 150], ["Гречка (сухая)", 70], ["Огурец", 150], ["Масло оливковое", 5]], "Отварите гречку, обжарьте курицу, подайте с огурцом."], ["🥘", "Курица с рисом и овощами", 35, [["Куриная грудка", 150], ["Рис (сухой)", 70], ["Морковь", 60], ["Лук", 50], ["Масло подсолнечное", 10]], "Обжарьте лук и морковь с курицей, добавьте рис и воду, тушите 20 минут."], ["🍝", "Паста с курицей", 25, [["Макароны (сухие)", 80], ["Куриная грудка", 120], ["Сливки 10%", 60], ["Чеснок", 5]], "Отварите пасту, обжарьте курицу, добавьте сливки и чеснок."], ["🍝", "Паста болоньезе", 35, [["Макароны (сухие)", 80], ["Фарш говяжий", 120], ["Помидор", 150], ["Лук", 50]], "Обжарьте фарш с луком, добавьте помидоры, тушите 15 минут."], ["🐟", "Лосось с картофелем", 35, [["Лосось", 130], ["Картофель", 250], ["Лимон", 20], ["Масло оливковое", 5]], "Запеките при 200° около 25 минут."], ["🐠", "Минтай с овощами", 30, [["Минтай", 200], ["Морковь", 80], ["Лук", 60], ["Помидор", 100], ["Масло подсолнечное", 10]], "Тушите овощи 10 минут, добавьте рыбу и готовьте ещё 15."], ["🥗", "Салат с тунцом", 10, [["Тунец консервированный", 100], ["Огурец", 120], ["Помидор", 120], ["Яйца куриные", 55], ["Масло оливковое", 10]], "Нарежьте и заправьте маслом."], ["🥗", "Греческий салат", 10, [["Огурец", 120], ["Помидор", 150], ["Перец болгарский", 80], ["Фета", 60], ["Масло оливковое", 10]], "Крупно нарежьте, сверху сыр и масло."], ["🥑", "Тост с авокадо и яйцом", 10, [["Хлеб ржаной", 60], ["Авокадо", 70], ["Яйца куриные", 55]], "Разомните авокадо на тосте, сверху яйцо."], ["🥩", "Говядина с рисом", 50, [["Говядина нежирная", 150], ["Рис (сухой)", 70], ["Помидор", 120], ["Лук", 50]], "Тушите мясо с луком и помидорами 40 минут, рис отдельно."], ["🍄", "Гречка с грибами", 30, [["Гречка (сухая)", 80], ["Шампиньоны", 200], ["Лук", 60], ["Масло подсолнечное", 10]], "Обжарьте грибы с луком и смешайте с гречкой."], ["🥔", "Картошка с грибами", 35, [["Картофель", 300], ["Шампиньоны", 200], ["Лук", 60], ["Масло подсолнечное", 15]], "Обжарьте картофель, затем добавьте грибы и лук."], ["🍲", "Суп из чечевицы", 35, [["Чечевица (сухая)", 60], ["Морковь", 60], ["Лук", 50], ["Помидор", 100], ["Масло оливковое", 5]], "Обжарьте овощи, добавьте чечевицу и воду, варите 25 минут."], ["🍜", "Куриный суп", 40, [["Куриная грудка", 100], ["Картофель", 100], ["Морковь", 50], ["Лук", 40], ["Макароны (сухие)", 25]], "Сварите бульон, добавьте овощи, в конце макароны."], ["🌯", "Лаваш с курицей", 15, [["Лаваш", 80], ["Куриная грудка", 120], ["Помидор", 80], ["Огурец", 80], ["Йогурт натуральный", 40]], "Заверните начинку и подсушите на сковороде."], ["🍚", "Рис с яйцом и горошком", 20, [["Рис (сухой)", 70], ["Яйца куриные", 110], ["Горошек консервированный", 80], ["Соевый соус", 10]], "Обжарьте готовый рис с яйцом и горошком."], ["🦐", "Паста с креветками", 20, [["Макароны (сухие)", 80], ["Креветки", 120], ["Чеснок", 8], ["Масло оливковое", 10]], "Обжарьте креветки с чесноком и смешайте с пастой."], ["🥦", "Запеканка с брокколи", 35, [["Брокколи", 200], ["Яйца куриные", 110], ["Молоко 2,5%", 80], ["Сыр твёрдый", 30]], "Залейте брокколи смесью и запекайте 25 минут."], ["🌶", "Фасоль с фаршем", 30, [["Фасоль консервированная", 150], ["Фарш говяжий", 100], ["Помидор", 120], ["Лук", 50]], "Обжарьте фарш, добавьте остальное и тушите 15 минут."], ["🦃", "Индейка с булгуром", 30, [["Индейка филе", 150], ["Булгур (сухой)", 70], ["Перец болгарский", 100], ["Масло оливковое", 5]], "Обжарьте индейку с перцем, булгур отварите."], ["🥬", "Тушёная капуста с курицей", 40, [["Капуста", 300], ["Куриное бедро", 120], ["Морковь", 60], ["Лук", 50]], "Обжарьте курицу, добавьте овощи и тушите 30 минут."]];
 const PLAN={
  work:[['07:00','07:15','Подъём, стакан воды','FIXED'],['07:30','08:30','Завтрак и сборы','FIXED'],['08:45','09:45','Обучение','STUDY'],['10:00','19:00','Работа','WORK'],['13:00','13:30','Обед','FIXED'],['20:00','20:30','Ужин','FIXED'],['23:00','23:15','Отбой','FIXED']],
@@ -20,7 +21,7 @@ const SPLITS={
  'В':[['c1','Гоблет-присед с гирей','Гиря',4,8],['c2','Выпады с гантелями','Гантели',4,8],['c3','Отжимания','Вес тела',3,10],['c4','Планка, секунды','Вес тела',3,30]]};
 
 const KEY='regime.v1';
-const blank=()=>({days:{},tasks:[],habits:[],goals:[],money:[],custom:{},fridge:[],removed:{},balance:{},name:'',theme:'night',profile:null,set:{kcal:2500,p:170,f:80,c:250,water:2500,study:60,steps:8000,limit:10,price:12}});
+const blank=()=>({days:{},tasks:[],habits:[],goals:[],money:[],custom:{},fridge:[],removed:{},plans:null,week:['rest','work','work','work','work','work','rest'],balance:{},name:'',theme:'night',profile:null,set:{kcal:2500,p:170,f:80,c:250,water:2500,study:60,steps:8000,limit:10,price:12}});
 let db=blank();
 const merge=d=>Object.assign(blank(),d,{set:Object.assign(blank().set,d&&d.set)});
 try{db=merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -33,15 +34,19 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmt=(k,o)=>new Date(k+'T12:00').toLocaleDateString('ru-RU',o);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:0};
 const r1=n=>Math.round(n*10)/10;
-let ui={view:'day',pick:null,undo:'',period:7,ex:'',fq:'',rq:'',ready:false,open:-1,cat:'Из моего списка',menu:0,edit:false,tab:'day',date:iso(new Date()),split:'А',equip:'Все',range:30,food:'diary',meal:'Завтрак',grams:100,q:'',off:[]};
+let ui={tpl:false,sel:null,view:'day',pick:null,undo:'',period:7,ex:'',fq:'',rq:'',ready:false,open:-1,cat:'Из моего списка',menu:0,edit:false,tab:'day',date:iso(new Date()),split:'А',equip:'Все',range:30,food:'diary',meal:'Завтрак',grams:100,q:'',off:[]};
 
-const blankDay=k=>({type:[0,6].includes(new Date(k+'T12:00').getDay())?'rest':'work',transport:'car',done:{},sets:{},food:[],water:0,steps:0,akcal:0,mins:0,study:0,smokes:0,weight:0,note:''});
+const blankDay=k=>({type:db.week[new Date(k+'T12:00').getDay()],transport:'car',done:{},sets:{},food:[],water:0,steps:0,akcal:0,mins:0,study:0,smokes:0,weight:0,note:''});
+const example=t=>PLAN[t].map((b,i)=>({id:t+i,from:b[0],to:b[1],title:b[2],tag:b[3]}));
+// прошлые дни хранят копию распорядка, чтобы правки шаблона не меняли историю
+function freeze(type,list){const today=iso(new Date());for(const [k,d] of Object.entries(db.days))if(k<today&&d.type===type&&!d.snap)d.snap=list.map(b=>({...b}))}
+function initPlans(){if(db.plans)return;Object.keys(PLAN).forEach(t=>freeze(t,example(t)));db.plans={work:[],train:[],rest:[],heal:[]};save()}
 const peek=k=>db.days[k]||blankDay(k);
 const day=()=>db.days[ui.date]||(db.days[ui.date]=blankDay(ui.date));
 
 function schedule(k){
   const d=peek(k);
-  const base=PLAN[d.type].map((b,i)=>({id:d.type+i,from:b[0],to:b[1],title:b[2],tag:b[3]}));
+  const base=(d.snap&&k<iso(new Date())?d.snap:db.plans[d.type]).map(b=>({...b}));
   const wd=new Date(k+'T12:00').getDay();
   const own=db.tasks.filter(t=>t.days&&t.days.length?k>=t.date&&t.days.includes(wd):t.date===k).map(t=>({...t,tag:t.tag||'TASK',own:true}));
   const gone=b=>{const r=db.removed[b.id];return r&&((r.from&&k>=r.from)||(r.skip||[]).includes(k))};
@@ -337,6 +342,56 @@ function goalsView(){
   `<section><h2 class="acc">Новая цель</h2><form class="flex" data-f="goal"><input name="title" class="grow" placeholder="Название цели" required><button class="on">Добавить</button></form></section>`;
 }
 
+const TYPES=[['work','Работа'],['train','Трени­ровка'],['rest','Выход­ной'],['heal','Восста­новление']];
+const TYPE={work:'Работа',train:'Тренировка',rest:'Выходной',heal:'Восстановление'};
+const CAT={LIFE:'Личное',WORK:'Работа',STUDY:'Учёба',GYM:'Спорт',FIXED:'Важное',TASK:'Дело'};
+const catOptions=cur=>['LIFE','WORK','STUDY','GYM','FIXED'].map(c=>`<option value="${c}" ${c===cur?'selected':''}>${CAT[c]}</option>`).join('');
+function templateEditor(type){
+  const list=db.plans[type];
+  return `<section class="hero"><h2>Шаблон: ${TYPE[type]}</h2><p class="lb">Эти дела появляются сами, когда вы выбираете такой день.</p>
+  ${list.map(b=>`<div class="tpl"><input data-tpl="title" data-id="${b.id}" value="${esc(b.title)}" aria-label="Дело" class="wide"><input type="time" data-tpl="from" data-id="${b.id}" value="${b.from}" aria-label="Начало"><input type="time" data-tpl="to" data-id="${b.id}" value="${b.to}" aria-label="Конец"><select data-tpl="tag" data-id="${b.id}" aria-label="Тип">${catOptions(b.tag)}</select><button class="x" data-a="tpldel" data-v="${b.id}" aria-label="Удалить">✕</button></div>`).join('')}
+  <form data-f="tpl" class="tpl new"><input name="title" placeholder="Новое дело" required class="wide"><input type="time" name="from" required aria-label="Начало"><input type="time" name="to" required aria-label="Конец"><select name="tag" aria-label="Тип">${catOptions('LIFE')}</select><button class="on wide">Добавить в шаблон</button></form>
+  ${list.length?'':'<button data-a="tplex" style="width:100%;margin-top:8px">Вставить пример и переделать под себя</button>'}
+  <h2 style="margin-top:16px">Обычно по дням недели</h2><div class="weekmap">${[1,2,3,4,5,6,0].map((n,i)=>`<label><span>${['пн','вт','ср','чт','пт','сб','вс'][i]}</span><select data-wd="${n}">${TYPES.map(([v])=>`<option value="${v}" ${db.week[n]===v?'selected':''}>${TYPE[v]}</option>`).join('')}</select></label>`).join('')}</div>
+  <button class="on" data-a="tpl" style="width:100%;margin-top:12px">Готово</button></section>`;
+}
+// ---------- дневник ----------
+function diaryView(d){
+  const list=schedule(ui.date).filter(b=>d.done[b.id]),sets=setsOf(d),kcal=Math.round(d.food.reduce((a,x)=>a+x.n[0],0));
+  const facts=[list.length&&`✓ дел: ${list.length}`,sets&&`🏋️ подходов: ${sets}`,d.study&&`📚 учёба: ${d.study} мин`,kcal&&`🍽 ${kcal} ккал`,d.steps&&`👟 ${d.steps} шагов`].filter(Boolean);
+  const past=Object.keys(db.days).filter(k=>k!==ui.date&&(db.days[k].diary||db.days[k].note)).sort().reverse().slice(0,30);
+  return `<section class="hero"><h2>Что я сделал за день</h2><textarea data-i="diary" rows="8" placeholder="Что сделал, что получилось, что перенести на завтра">${esc(d.diary||d.note||'')}</textarea>
+  <div class="flex" style="margin-top:8px">${facts.map(f=>`<span class="fact">${f}</span>`).join('')||'<span class="lb">Отмеченное за день появится здесь</span>'}</div>
+  ${list.length?`<div style="margin-top:12px">${list.map(b=>`<div class="row"><span class="mono lime">${b.from}</span><span class="grow">${esc(b.title)}</span></div>`).join('')}</div>`:''}</section>
+  <section><h2>Прошлые записи</h2>${past.map(k=>`<button class="entry" data-a="entry" data-v="${k}"><b>${fmt(k,{day:'numeric',month:'long',weekday:'short'})}</b><span>${esc((db.days[k].diary||db.days[k].note).slice(0,160))}</span></button>`).join('')||'<span class="lb">Пока записей нет</span>'}</section>`;
+}
+// ---------- порция: выбор граммов ----------
+const PIECE={'Яйца куриные':55,'Банан':120,'Яблоко':170,'Апельсин':180,'Мандарин':80,'Помидор':100,'Огурец':100,'Хлеб':30,'Хлеб ржаной':35,'Сосиски':50,'Котлета домашняя':80,'Сырники':60,'Блины':50,'Мёд':12,'Сахар':7,'Масло сливочное':10,'Масло оливковое':10,'Масло подсолнечное':10,'Картофель':100};
+const sheet=document.body.appendChild(document.createElement('div'));sheet.id='sheet';sheet.hidden=true;
+const per100=()=>{if(!ui.sel)return null;if(ui.sel.id){const x=day().food.find(f=>f.id===ui.sel.id);return x&&{name:x.name,n:x.n.map(v=>v*100/x.g)}}
+  const n=foods()[ui.sel.name]||(ui.off.find(x=>x[0]===ui.sel.name)||[])[1];return n&&{name:ui.sel.name,n}};
+const nums=n=>[['ккал',0],['белки',1],['жиры',2],['углев.',3]].map(([l,i])=>tile(Math.round(n[i]*ui.grams/100),l)).join('');
+function drawSheet(){
+  const f=ui.tab==='food'&&per100();sheet.hidden=!f;if(!f){sheet.innerHTML='';return}
+  const piece=PIECE[f.name];
+  sheet.innerHTML=`<div role="dialog" aria-label="${esc(f.name)}"><div class="flex between"><b class="grow" style="font-size:18px">${esc(f.name)}</b><button class="x" data-a="close" aria-label="Закрыть">✕</button></div>
+  <div class="gram"><button data-a="gstep" data-v="-10">−10</button><label><input type="number" inputmode="numeric" data-s="grams" value="${ui.grams}" aria-label="Граммы"> г</label><button data-a="gstep" data-v="10">+10</button></div>
+  <input type="range" min="5" max="600" step="5" value="${ui.grams}" data-s="range" aria-label="Граммы ползунком">
+  <div class="flex">${[30,50,100,150,200,300].map(g=>`<button class="chip grow" data-a="gset" data-v="${g}">${g} г</button>`).join('')}</div>
+  ${piece?`<div class="flex" style="margin-top:8px">${[1,2,3].map(q=>`<button class="chip grow" data-a="gset" data-v="${piece*q}">${q} шт</button>`).join('')}</div>`:''}
+  <div class="tiles" style="--n:4;margin:12px 0" id="nums">${nums(f.n)}</div>
+  <button class="on" data-a="addfood" style="width:100%;min-height:52px">${ui.sel.id?'Сохранить':'Добавить · '+ui.meal}</button></div>`;
+}
+sheet.addEventListener('input',e=>{const s=e.target.dataset.s;if(!s)return;ui.grams=Math.min(3000,num(e.target.value));
+  sheet.querySelector(s==='range'?'[data-s=grams]':'[data-s=range]').value=ui.grams;sheet.querySelector('#nums').innerHTML=nums(per100().n)});
+// ---------- своё фото на фоне ----------
+const BG='regime.bg';
+function applyBg(){let u='';try{u=localStorage.getItem(BG)||''}catch(e){}document.body.style.setProperty('--photo',u?`url(${u})`:'none');document.body.classList.toggle('photo',!!u)}
+function pickBg(){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const img=new Image();
+  img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+    try{localStorage.setItem(BG,c.toDataURL('image/jpeg',.8));applyBg()}catch(e){alert('Не хватило места для фото. Выберите картинку поменьше.')}};
+  img.onerror=()=>alert('Не удалось открыть картинку');img.src=URL.createObjectURL(f.files[0])};f.click()}
+
 const V={
 stats(){
   const n=ui.period,keys=span(ui.date,n),a=totals(keys),b=totals(span(add(ui.date,-n),n));
@@ -364,24 +419,30 @@ day(){
   const d=peek(ui.date),s=score(ui.date),list=schedule(ui.date),done=list.filter(b=>d.done[b.id]).length;
   const now=new Date().toTimeString().slice(0,5);
   const next=ui.date===iso(new Date())&&list.find(b=>!d.done[b.id]&&b.to>now);
-  const top=head('Новая жизнь <i>//</i> <s>режим</s>','день · планер')+`<section>${seg('view',ui.view,[['day','День'],['week','Неделя'],['goals','Цели']])}</section>`;
+  const top=head('Новая жизнь <i>//</i> <s>режим</s>','день · планер')+`<div class="tabs4">${seg('view',ui.view,[['day','День'],['week','Неделя'],['goals','Цели'],['diary','Дневник']])}</div>`;
   if(ui.view==='week') return top+weekView();
   if(ui.view==='goals') return top+goalsView();
-  return top+hello(d)+holiday()+levelCard()+
-  `<section><div class="flex">${rings([[s.dis/10,'#c2f261'],[s.edu/10,'#fff'],[s.fit/10,'#ff4500']],s.all.toFixed(1),'из 10')}
-   <div class="grow"><h2>Рост дня</h2><div>Выполнено ${done} из ${list.length}</div>${next?`<div class="acc">Дальше: ${next.from} ${esc(next.title)}</div>`:''}</div></div>
-   <div class="tiles" style="margin-top:12px">${tile(s.dis.toFixed(1),'Дисциплина',s.dis/10,'var(--lime)')}${tile(s.edu.toFixed(1),'Обучение',s.edu/10,'#fff')}${tile(s.fit.toFixed(1),'Форма',s.fit/10,'var(--acc)')}</div></section>
-  <section><h2>Неделя</h2>${chart(week().map(k=>[score(k).all,fmt(k,{weekday:'short'})]),10,'Рост')}</section>
-  <section><h2>Сутки</h2>${timeline(list,d.done)}</section>
-  <section><h2>35 дней роста</h2>${heat(k=>score(k).all/10,'#c2f261')}</section>
+  if(ui.view==='diary') return top+diaryView(d);
+  const h=new Date().getHours(),g=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+  return top+
+  `<section class="hero"><div class="flex"><div class="grow"><button class="hi" data-a="name">${g}${db.name?', '+esc(db.name):''}</button>
+   <div class="lb" style="margin-top:12px">${next?'Следующее дело':'Сегодня'}</div><div class="big">${next?next.from:done+'/'+list.length}</div><div class="nexttitle">${next?esc(next.title):'выполнено'}</div></div>
+   ${rings([[s.dis/10,'#c2f261'],[s.edu/10,'#fff'],[s.fit/10,'#ff4500']],s.all.toFixed(1),'из 10')}</div>
+   ${next?`<button class="on" data-a="block" data-v="${next.id}" style="width:100%;margin-top:16px">Готово</button>`:''}</section>
+  <section><h2>Какой сегодня день?</h2>${seg('type',d.type,TYPES)}<button data-a="tpl" style="width:100%">✎ Изменить шаблон «${TYPE[d.type]}»</button></section>
+  ${ui.tpl?templateEditor(d.type):''}
+  <section><h2>Распорядок дня</h2>${list.length?'':'<p class="lb">Пока пусто. Заполните шаблон этого дня или добавьте дело ниже.</p>'}${list.map(b=>`<div class="row ${d.done[b.id]?'ok':''}"><button class="chk ${d.done[b.id]?'ok':''}" data-a="block" data-v="${b.id}">[${d.done[b.id]?'×':' '}]</button><div class="grow"><div class="t">${esc(b.title)}</div><div class="lb mono">${b.from}–${b.to}${b.days&&b.days.length?' · ↻ '+daysText(b.days):''}</div></div><span class="tag ${b.tag}">${CAT[b.tag]}</span><button class="x" data-a="ask" data-v="${b.id}" aria-label="Убрать">✕</button></div>${ui.ask===b.id?`<div class="flex" style="padding:8px 0">${b.own&&!(b.days&&b.days.length)?`<button class="grow out" data-a="drop" data-v="${b.id}">Удалить</button>`:`<button class="grow" data-a="skip" data-v="${b.id}">Только в этот день</button><button class="grow out" data-a="stop" data-v="${b.id}">С этого дня всегда</button>`}<button data-a="ask" data-v="">Отмена</button></div>`:''}`).join('')}
+   <details><summary>+ Разовое или повторяющееся дело</summary><form class="flex" data-f="task" style="margin-top:12px"><input name="title" placeholder="Своя задача" required style="flex:1 1 100%"><input type="time" name="from" required class="grow" aria-label="Начало"><input type="time" name="to" required class="grow" aria-label="Конец">
+   <div class="lb" style="flex:1 1 100%">Повторять (ничего не выбрано = один раз)</div><div class="wd">${WD.map(([n,l])=>`<label><input type="checkbox" name="d${n}"><span>${l}</span></label>`).join('')}</div>
+   <label class="wd" style="flex:1 1 100%"><input type="checkbox" data-i="all"><span>Каждый день</span></label><button class="on" style="flex:1 1 100%">Добавить дело</button></form></details></section>
+  `+holiday()+
+  `<section><h2>Самочувствие</h2><div class="moods">${['😞','🙁','😐','🙂','😄'].map((e,i)=>`<button data-a="mood" data-v="${i+1}" class="${d.mood===i+1?'on':''}" aria-label="${i+1} из 5">${e}</button>`).join('')}</div>
+   <div class="flex between" style="margin-top:12px"><span>😴 Сон: <b>${d.sleep||0} ч</b></span><span><button data-a="sleep" data-v="-0.5">−</button> <button data-a="sleep" data-v="0.5">+</button></span></div></section>`+levelCard()+
+  `<section><h2>Неделя</h2>${chart(week().map(k=>[score(k).all,fmt(k,{weekday:'short'})]),10,'Рост')}<h2 style="margin-top:16px">Сутки</h2>${timeline(list,d.done)}<h2 style="margin-top:16px">35 дней роста</h2>${heat(k=>score(k).all/10,'#c2f261')}</section>
   <section><h2>Apple Watch · активность</h2><div class="tiles">${tile(d.steps,'Шаги',d.steps/db.set.steps)}${tile(d.akcal,'Актив. ккал')}${tile(d.mins+' мин','Нагрузка')}</div>
    <div class="flex" style="margin-top:8px"><button class="grow" data-a="watch">Ввести</button><button class="grow out" data-a="paste">Вставить из Команд</button></div></section>
-  <section><h2>Какой сегодня день?</h2>${seg('type',d.type,[['train','Трени­ровка'],['work','Работа'],['rest','Выход­ной'],['heal','Восста­новление']])}<p class="lb">От выбора зависит распорядок ниже. Свои дела остаются.</p></section>
-  <section><h2 class="acc">Распорядок дня</h2>${list.map(b=>`<div class="row ${d.done[b.id]?'ok':''}"><button class="chk ${d.done[b.id]?'ok':''}" data-a="block" data-v="${b.id}">[${d.done[b.id]?'×':' '}]</button><div class="grow"><div class="t">${esc(b.title)}</div><div class="lb mono">${b.from}–${b.to}${b.days&&b.days.length?' · ↻ '+daysText(b.days):''}</div></div><span class="tag ${b.tag}">${b.tag}</span><button class="x" data-a="ask" data-v="${b.id}" aria-label="Убрать">✕</button></div>${ui.ask===b.id?`<div class="flex" style="padding:8px 0">${b.own&&!(b.days&&b.days.length)?`<button class="grow out" data-a="drop" data-v="${b.id}">Удалить</button>`:`<button class="grow" data-a="skip" data-v="${b.id}">Только в этот день</button><button class="grow out" data-a="stop" data-v="${b.id}">С этого дня всегда</button>`}<button data-a="ask" data-v="">Отмена</button></div>`:''}`).join('')}
-   <form class="flex" data-f="task" style="margin-top:12px"><input name="title" placeholder="Своя задача" required style="flex:1 1 100%"><input type="time" name="from" required class="grow" aria-label="Начало"><input type="time" name="to" required class="grow" aria-label="Конец">
-   <div class="lb" style="flex:1 1 100%">Повторять (ничего не выбрано = один раз)</div><div class="wd">${WD.map(([n,l])=>`<label><input type="checkbox" name="d${n}"><span>${l}</span></label>`).join('')}</div>
-   <label class="wd" style="flex:1 1 100%"><input type="checkbox" data-i="all"><span>Каждый день</span></label><button class="on" style="flex:1 1 100%">Добавить дело</button></form></section>
-  <section><h2>Заметка дня</h2><textarea data-i="note">${esc(d.note)}</textarea></section>`;
+  <section><h2>Оформление</h2><div class="swatches">${THEMES.map(([id,n,c])=>`<button data-a="theme" data-v="${id}" class="sw ${db.theme===id?'sel':''}" style="--sw:${c}">${n}</button>`).join('')}</div>
+   <div class="flex" style="margin-top:8px"><button class="grow" data-a="bg">🖼 Своё фото на фон</button><button data-a="nobg">Убрать фото</button></div></section>`;
 },
 food(){
   const d=peek(ui.date),S=db.set,sum=i=>d.food.reduce((a,x)=>a+x.n[i],0),k=Math.round(sum(0));
@@ -389,11 +450,11 @@ food(){
   let body;
   if(ui.food==='diary') body=profileCard()+`<section><h2>Цель ${S.kcal} ккал</h2><div class="flex" style="margin-bottom:12px">${rings([[k/S.kcal,'#ff4500'],[sum(1)/S.p,'#c2f261'],[sum(2)/S.f,'#ffb800'],[sum(3)/S.c,'#fff']],k,'ккал')}<div class="grow lb"><div class="acc">● калории</div><div class="lime">● белки</div><div style="color:#ffb800">● жиры</div><div style="color:#fff">● углеводы</div></div></div><div class="tiles" style="--n:4">${tile(S.kcal-k,'Остаток ккал',k/S.kcal)}${[['p','Белки',1],['f','Жиры',2],['c','Углев.',3]].map(([x,l,i])=>tile(Math.round(sum(i))+`<small class="lb">/${S[x]}</small>`,l,sum(i)/S[x],'var(--lime)')).join('')}</div><button data-a="goals" style="margin-top:8px;width:100%">Изменить цели</button></section>
   `+menuCard()+`
-  <section><h2>Добавить еду</h2><div class="flex"><select data-i="meal" class="grow">${['Завтрак','Обед','Ужин','Перекус'].map(m=>`<option ${m===ui.meal?'selected':''}>${m}</option>`).join('')}</select><input data-i="grams" type="number" inputmode="numeric" value="${ui.grams}" style="width:90px" aria-label="Граммы"><span class="lb">г</span></div>
+  <section><h2>Добавить еду</h2><div class="flex"><select data-i="meal" class="grow">${['Завтрак','Обед','Ужин','Перекус'].map(m=>`<option ${m===ui.meal?'selected':''}>${m}</option>`).join('')}</select></div><p class="lb" style="margin-top:8px">Нажмите на продукт, чтобы выбрать граммы</p>
    <input data-i="q" placeholder="Поиск продукта" value="${esc(ui.q)}" style="width:100%;margin-top:8px">
    <div class="flex" style="margin-top:8px"><button class="grow" data-a="off">Товары из магазина</button><button class="grow out" data-a="barcode">Штрихкод</button></div>
    <div class="cats">${[...Object.keys(CATS),'Мои'].map(c=>`<button class="chip ${ui.cat===c?'on':''}" data-a="cat" data-v="${c}">${c}</button>`).join('')}</div><div class="list" id="found">${found()}</div><button data-a="own" style="margin-top:8px;width:100%">+ Свой продукт</button></section>
-  <section><h2>Съедено ${k} ккал</h2>${d.food.length?d.food.map(x=>`<div class="row"><div class="grow">${esc(x.name)}<div class="lb">${x.meal} · ${x.g} г · ${Math.round(x.n[0])} ккал</div></div><button class="x" data-a="unfood" data-v="${x.id}">✕</button></div>`).join(''):'<span class="lb">Пока пусто</span>'}</section>
+  <section><h2>Съедено ${k} ккал</h2>${d.food.length?d.food.map(x=>`<div class="row"><button class="food grow" data-a="regram" data-v="${x.id}">${esc(x.name)}<span class="lb">${x.meal} · ${x.g} г · ${Math.round(x.n[0])} ккал · изменить</span></button><button class="x" data-a="unfood" data-v="${x.id}">✕</button></div>`).join(''):'<span class="lb">Пока пусто</span>'}</section>
   <section><h2>Вода${d.type==='train'?' · +500 мл за тренировку':''}</h2><div class="tank"><div style="height:${clamp(d.water/water)*100}%"></div><b>${Math.round(d.water/water*100)}%</b></div><div class="flex"><span class="grow mono lime">${d.water} / ${water} мл</span><button data-a="water" data-v="-250">−250</button><button data-a="water" data-v="250">+250</button><button data-a="water" data-v="500">+500</button></div><div class="bar" style="--c:var(--lime)"><i style="width:${d.water/water*100}%"></i></div></section>
   <section><h2>Микроэлементы · только по «моему списку»</h2><div class="tiles" style="--n:2">${[['Витамин D3, мкг',4,15],['Железо, мг',5,10],['Магний, мг',6,400],['Калий, мг',7,3500]].map(([l,i,g])=>tile(`${r1(sum(i))}<small class="lb"> / ${g}</small>`,l,sum(i)/g)).join('')}</div></section>`;
   else body=fridgeView();
@@ -497,8 +558,16 @@ const A={
   undo:()=>{[db.tasks,db.removed,db.days]=JSON.parse(ui.undo);ui.undo='';ui.pick=null},
   step:(v,el)=>{const x=db.goals.find(g=>g.id===v).steps.find(x=>x.id===el.dataset.i2);x.done=!x.done},
   unstep:(v,el)=>{const g=db.goals.find(g=>g.id===v);if(confirm('Удалить шаг?'))g.steps=g.steps.filter(x=>x.id!==el.dataset.i2)},
+  tpl:()=>ui.tpl=!ui.tpl,
+  tpldel:v=>{const t=day().type;if(!confirm('Убрать из шаблона?'))return;freeze(t,db.plans[t]);db.plans[t]=db.plans[t].filter(b=>b.id!==v)},
+  tplex:()=>{const t=day().type;freeze(t,db.plans[t]);db.plans[t]=example(t).map(b=>({...b,id:uid()}))},
+  entry:v=>{ui.date=v}, bg:()=>pickBg(), nobg:()=>{try{localStorage.removeItem(BG)}catch(e){}applyBg()},
   foodtab:v=>ui.food=v,
-  eat:v=>{const n=foods()[v]||(ui.off.find(x=>x[0]===v)||[])[1];if(!n||!ui.grams)return;day().food.push({id:uid(),name:v,meal:ui.meal,g:ui.grams,n:n.map(x=>x*ui.grams/100)})},
+  eat:v=>{ui.sel={name:v};ui.grams=PIECE[v]||100},
+  regram:v=>{ui.sel={id:v};ui.grams=day().food.find(f=>f.id===v).g},
+  close:()=>ui.sel=null, gset:v=>ui.grams=+v, gstep:v=>ui.grams=Math.max(5,ui.grams+ +v),
+  addfood:()=>{const f=per100();if(!f||!ui.grams)return;const n=f.n.map(x=>x*ui.grams/100);
+    if(ui.sel.id)Object.assign(day().food.find(x=>x.id===ui.sel.id),{g:ui.grams,n});else day().food.push({id:uid(),name:f.name,meal:ui.meal,g:ui.grams,n});ui.sel=null},
   unfood:v=>{const d=day();d.food=d.food.filter(x=>x.id!==v)},
   off:()=>{if(ui.q.trim())off('https://ru.openfoodfacts.org/cgi/search.pl?json=1&search_simple=1&action=process&page_size=15&search_terms='+encodeURIComponent(ui.q))},
   barcode:()=>{const c=ask('Введите цифры штрихкода','');if(c)off(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(c)}.json`)},
@@ -526,6 +595,8 @@ const A={
   import:()=>{const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{const x=JSON.parse(t);if(!x.days||!x.set)throw 0;if(confirm('Заменить текущие данные?')){db=merge(x);save();render()}}).catch(()=>alert('Это не файл копии'));f.click()}
 };
 const F={
+  tpl:f=>{if(f.to<=f.from){alert('Конец должен быть позже начала');return false}const t=day().type;freeze(t,db.plans[t]);
+    db.plans[t]=[...db.plans[t],{id:uid(),title:f.title,from:f.from,to:f.to,tag:f.tag}].sort((a,b)=>a.from.localeCompare(b.from))},
   step:f=>{const g=db.goals.find(x=>x.id===f.goal);(g.steps||(g.steps=[])).push({id:uid(),title:f.title,done:false})},
   profile:f=>{const p={sex:f.sex,age:num(f.age),height:num(f.height),weight:num(f.weight),act:num(f.act),goal:f.goal};
     db.profile=p;const c=calc(p);Object.assign(db.set,{kcal:c.kcal,p:c.p,f:c.f,c:c.c,water:c.water});
@@ -545,8 +616,9 @@ const prop=el=>el.matches('.arc')?'strokeDashoffset':el.matches('.bar i')?'width
 let shown='';
 function render(){
   const y=scrollY,key=ui.tab+ui.date+ui.split+ui.food+ui.view,enter=key!==shown;shown=key;
+  if(ui.tab!=='food')ui.sel=null;
   const old=[...app.querySelectorAll(MOVING)].map(el=>el.style[prop(el)]);
-  app.innerHTML=V[ui.tab]();document.body.dataset.tab=ui.tab;document.body.dataset.theme=db.theme;
+  app.innerHTML=V[ui.tab]();document.body.dataset.tab=ui.tab;document.body.dataset.theme=db.theme;drawSheet();
   document.getElementById('nav').innerHTML=TABS.map(([v,l])=>`<button data-tab="${v}" class="${ui.tab===v?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[v]}</svg>${l}</button>`).join('');
   app.className=enter?'enter':'';
   scrollTo(0,y);
@@ -573,6 +645,14 @@ document.addEventListener('click',e=>{
   const fresh=['block','set','habit'].includes(a)&&!/\b(ok|on)\b/.test(b.className)||a==='water'&&+b.dataset.v>0;
   if(fresh) burst(e.clientX,e.clientY);
   A[a](b.dataset.v,b);save();render();
+});
+app.addEventListener('change',e=>{const f=e.target.dataset.tpl,w=e.target.dataset.wd;
+  if(f){const t=day().type,b=db.plans[t].find(x=>x.id===e.target.dataset.id),v=e.target.value.trim();
+    if(!v||f==='from'&&v>=b.to||f==='to'&&v<=b.from){if(v)alert('Конец должен быть позже начала');render();return}
+    freeze(t,db.plans[t]);b[f]=v;db.plans[t].sort((a,z)=>a.from.localeCompare(z.from));save();render()}
+  if(w!==undefined){
+    // прошлые дни уже сохранены со своим типом, пустые будущие берут новый
+    db.week[w]=e.target.value;save();render()}
 });
 app.addEventListener('change',e=>{if(e.target.dataset.i==='bal')render()});
 // перетаскивание: мышью сразу, пальцем после удержания
@@ -610,6 +690,7 @@ app.addEventListener('input',e=>{const i=e.target.dataset.i,v=e.target.value;
   if(i==='all')e.target.form.querySelectorAll('.wd input[name]').forEach(c=>c.checked=e.target.checked);
   if(i==='bal'){db.balance[e.target.dataset.n]=+v;e.target.nextElementSibling.textContent=v;save()}
   if(i==='gplan'||i==='gdue'){db.goals.find(g=>g.id===e.target.dataset.g)[i==='gplan'?'plan':'due']=v;save()}
+  if(i==='diary'){day().diary=v;day().note='';save()}
   if(i==='note'){day().note=v;save()}
   if(i==='meal')ui.meal=v;
   if(i==='grams')ui.grams=num(v);
@@ -617,7 +698,9 @@ app.addEventListener('input',e=>{const i=e.target.dataset.i,v=e.target.value;
   if(i==='rq'){ui.rq=v;document.getElementById('recipes').innerHTML=recipeList()}
   if(i==='q'){ui.q=v;ui.off=[];document.getElementById('found').innerHTML=found()}
 });
-render();
+initPlans();applyBg();render();
+// свет следует за пальцем
+addEventListener('pointermove',e=>{document.body.style.setProperty('--x',e.clientX+'px');document.body.style.setProperty('--y',e.clientY+'px')},{passive:true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 
 // таймер хранит время окончания, поэтому не сбивается при сворачивании
