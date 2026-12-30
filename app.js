@@ -4,8 +4,10 @@ const FOODS={'Куриная грудка':[165,31,3.6,0,.1,1,29,256],'Говя�
 'Овсянка (сухая)':[389,17,7,66,0,4.7,177,429],'Гречка (сухая)':[343,13,3.4,72,0,2.2,231,460],'Рис (сухой)':[365,7,.7,80,0,.8,25,115],
 'Картофель':[77,2,.1,17,0,.8,23,421],'Лосось':[208,20,13,0,11,.3,27,363],'Творог 5%':[121,17,5,1.8,0,.3,23,110],'Молоко 2,5%':[52,2.9,2.5,4.7,0,.1,11,150],
 'Банан':[89,1.1,.3,23,0,.3,27,358],'Яблоко':[52,.3,.2,14,0,.1,5,107],'Хлеб':[250,9,3,48,0,2.5,50,200],'Помидор':[18,.9,.2,3.9,0,.3,11,237],'Огурец':[15,.7,.1,3.6,0,.3,13,147],'Масло оливковое':[884,0,100,0,0,.6,0,1]};
-const RECIPES=[['Омлет с помидорами',['Яйца куриные','Молоко 2,5%','Помидор']],['Курица с гречкой',['Куриная грудка','Гречка (сухая)','Огурец']],
-['Овсянка с бананом',['Овсянка (сухая)','Молоко 2,5%','Банан']],['Лосось с картофелем',['Лосось','Картофель']],['Говядина с рисом',['Говядина нежирная','Рис (сухой)','Помидор']],['Творог с яблоком',['Творог 5%','Яблоко']]];
+const BASE={"🥩 Мясо и птица": "Куриное бедро,185,21,11,0;Куриный фарш,143,17,8,0;Индейка филе,115,24,1.5,0;Свинина,259,17,21,0;Фарш говяжий,254,17,20,0;Печень куриная,119,17,5,1;Сосиски,266,11,24,2;Колбаса докторская,257,13,22,1.5;Ветчина,145,18,8,1;Бекон,541,37,42,1", "🐟 Рыба": "Минтай,72,16,1,0;Треска,82,18,.7,0;Горбуша,142,20,6.5,0;Скумбрия,205,19,14,0;Тунец консервированный,116,26,1,0;Сельдь,158,18,9,0;Креветки,99,24,.3,0;Крабовые палочки,95,6,1,15", "🥛 Молочное": "Кефир 1%,40,3,1,4;Йогурт натуральный,60,4,3,4.7;Греческий йогурт,73,9,2,4;Творог обезжиренный,71,16,.5,2;Сметана 15%,162,2.6,15,3.6;Сливки 10%,118,3,10,4;Сыр твёрдый,356,25,28,1;Моцарелла,280,28,17,3;Фета,264,14,21,4;Масло сливочное,717,.9,81,.1", "🌾 Крупы и хлеб": "Макароны (сухие),371,13,1.5,75;Булгур (сухой),342,12,1.3,76;Киноа (сухая),368,14,6,64;Перловка (сухая),354,10,1.2,78;Пшено (сухое),378,11,4,73;Мука пшеничная,364,10,1,76;Хлеб ржаной,259,8.5,3.3,48;Лаваш,275,9,1.2,56;Хлебцы,366,11,3,73;Гранола,471,10,20,64", "🫘 Бобовые": "Чечевица (сухая),353,25,1,60;Фасоль консервированная,99,7,.5,17;Нут (сухой),364,19,6,61;Горошек консервированный,69,4,.4,12;Кукуруза консервированная,86,3,1.2,19;Тофу,76,8,4.8,1.9", "🥦 Овощи и грибы": "Лук,40,1.1,.1,9;Морковь,41,.9,.2,10;Капуста,25,1.3,.1,6;Брокколи,34,2.8,.4,7;Цветная капуста,25,1.9,.3,5;Перец болгарский,31,1,.3,6;Кабачок,17,1.2,.3,3;Баклажан,25,1,.2,6;Свёкла,43,1.6,.2,10;Тыква,26,1,.1,7;Шпинат,23,2.9,.4,3.6;Салат,15,1.4,.2,2.9;Чеснок,149,6,.5,33;Шампиньоны,22,3.1,.3,3.3;Квашеная капуста,19,.9,.1,4", "🍓 Фрукты и ягоды": "Апельсин,47,.9,.1,12;Мандарин,53,.8,.3,13;Груша,57,.4,.1,15;Киви,61,1.1,.5,15;Виноград,69,.7,.2,18;Клубника,32,.7,.3,8;Черника,57,.7,.3,14;Лимон,29,1.1,.3,9;Авокадо,160,2,15,9;Финики,282,2.5,.4,75;Курага,241,3.4,.5,63;Изюм,299,3,.5,79", "🥜 Орехи и прочее": "Грецкий орех,654,15,65,14;Миндаль,579,21,50,22;Арахис,567,26,49,16;Арахисовая паста,588,25,50,20;Семечки,584,21,51,20;Мёд,304,.3,0,82;Сахар,387,0,0,100;Тёмный шоколад,546,5,31,61;Масло подсолнечное,884,0,100,0;Майонез,680,1,75,.6;Кетчуп,101,1.7,.1,25;Соевый соус,53,8,.6,5", "🍲 Готовые блюда": "Гречка варёная,110,4,1,21;Рис варёный,130,2.7,.3,28;Макароны варёные,158,6,.9,31;Борщ,49,2.2,2,6;Щи,32,1.5,1.5,3.5;Куриный суп,36,3,1.5,2.5;Плов,190,7,9,21;Пельмени,248,12,12,23;Вареники с картошкой,148,4,3,27;Котлета домашняя,250,15,17,9;Оливье,198,5,16,8;Винегрет,77,1.6,4,8;Сырники,220,14,10,18;Блины,233,6,12,26;Пицца,266,11,10,33;Шаурма,215,11,11,19"};
+const CATS={'Из моего списка':['Куриная грудка','Говядина нежирная','Яйца куриные','Овсянка (сухая)','Гречка (сухая)','Рис (сухой)','Картофель','Лосось','Творог 5%','Молоко 2,5%','Банан','Яблоко','Хлеб','Помидор','Огурец','Масло оливковое']};
+for(const [cat,str] of Object.entries(BASE))CATS[cat]=str.split(';').map(x=>{const [n,...v]=x.split(',');FOODS[n]=[...v.map(Number),0,0,0,0];return n});
+const RECIPES=[["🍳", "Омлет с помидорами", 15, [["Яйца куриные", 165], ["Молоко 2,5%", 50], ["Помидор", 100], ["Масло оливковое", 5]], "Взбейте яйца с молоком, вылейте на помидоры, готовьте под крышкой 7 минут."], ["🥪", "Яичница с тостом", 10, [["Яйца куриные", 110], ["Хлеб", 60], ["Помидор", 100]], "Поджарьте яйца, подсушите хлеб, добавьте помидор."], ["🥣", "Овсянка с бананом", 10, [["Овсянка (сухая)", 60], ["Молоко 2,5%", 200], ["Банан", 100]], "Сварите овсянку на молоке 5 минут, сверху банан."], ["🥞", "Банановые блинчики", 15, [["Банан", 100], ["Яйца куриные", 110], ["Овсянка (сухая)", 30]], "Разомните всё вместе и жарьте небольшие блинчики."], ["🧀", "Сырники", 25, [["Творог 5%", 200], ["Яйца куриные", 55], ["Мука пшеничная", 30], ["Масло подсолнечное", 10]], "Замесите, сформуйте, обжарьте по 4 минуты с каждой стороны."], ["🍨", "Творог с ягодами", 5, [["Творог 5%", 200], ["Клубника", 100], ["Мёд", 10]], "Смешайте в миске."], ["🥤", "Протеиновый смузи", 5, [["Кефир 1%", 250], ["Банан", 100], ["Творог обезжиренный", 100]], "Взбейте блендером."], ["🍗", "Курица с гречкой", 30, [["Куриная грудка", 150], ["Гречка (сухая)", 70], ["Огурец", 150], ["Масло оливковое", 5]], "Отварите гречку, обжарьте курицу, подайте с огурцом."], ["🥘", "Курица с рисом и овощами", 35, [["Куриная грудка", 150], ["Рис (сухой)", 70], ["Морковь", 60], ["Лук", 50], ["Масло подсолнечное", 10]], "Обжарьте лук и морковь с курицей, добавьте рис и воду, тушите 20 минут."], ["🍝", "Паста с курицей", 25, [["Макароны (сухие)", 80], ["Куриная грудка", 120], ["Сливки 10%", 60], ["Чеснок", 5]], "Отварите пасту, обжарьте курицу, добавьте сливки и чеснок."], ["🍝", "Паста болоньезе", 35, [["Макароны (сухие)", 80], ["Фарш говяжий", 120], ["Помидор", 150], ["Лук", 50]], "Обжарьте фарш с луком, добавьте помидоры, тушите 15 минут."], ["🐟", "Лосось с картофелем", 35, [["Лосось", 130], ["Картофель", 250], ["Лимон", 20], ["Масло оливковое", 5]], "Запеките при 200° около 25 минут."], ["🐠", "Минтай с овощами", 30, [["Минтай", 200], ["Морковь", 80], ["Лук", 60], ["Помидор", 100], ["Масло подсолнечное", 10]], "Тушите овощи 10 минут, добавьте рыбу и готовьте ещё 15."], ["🥗", "Салат с тунцом", 10, [["Тунец консервированный", 100], ["Огурец", 120], ["Помидор", 120], ["Яйца куриные", 55], ["Масло оливковое", 10]], "Нарежьте и заправьте маслом."], ["🥗", "Греческий салат", 10, [["Огурец", 120], ["Помидор", 150], ["Перец болгарский", 80], ["Фета", 60], ["Масло оливковое", 10]], "Крупно нарежьте, сверху сыр и масло."], ["🥑", "Тост с авокадо и яйцом", 10, [["Хлеб ржаной", 60], ["Авокадо", 70], ["Яйца куриные", 55]], "Разомните авокадо на тосте, сверху яйцо."], ["🥩", "Говядина с рисом", 50, [["Говядина нежирная", 150], ["Рис (сухой)", 70], ["Помидор", 120], ["Лук", 50]], "Тушите мясо с луком и помидорами 40 минут, рис отдельно."], ["🍄", "Гречка с грибами", 30, [["Гречка (сухая)", 80], ["Шампиньоны", 200], ["Лук", 60], ["Масло подсолнечное", 10]], "Обжарьте грибы с луком и смешайте с гречкой."], ["🥔", "Картошка с грибами", 35, [["Картофель", 300], ["Шампиньоны", 200], ["Лук", 60], ["Масло подсолнечное", 15]], "Обжарьте картофель, затем добавьте грибы и лук."], ["🍲", "Суп из чечевицы", 35, [["Чечевица (сухая)", 60], ["Морковь", 60], ["Лук", 50], ["Помидор", 100], ["Масло оливковое", 5]], "Обжарьте овощи, добавьте чечевицу и воду, варите 25 минут."], ["🍜", "Куриный суп", 40, [["Куриная грудка", 100], ["Картофель", 100], ["Морковь", 50], ["Лук", 40], ["Макароны (сухие)", 25]], "Сварите бульон, добавьте овощи, в конце макароны."], ["🌯", "Лаваш с курицей", 15, [["Лаваш", 80], ["Куриная грудка", 120], ["Помидор", 80], ["Огурец", 80], ["Йогурт натуральный", 40]], "Заверните начинку и подсушите на сковороде."], ["🍚", "Рис с яйцом и горошком", 20, [["Рис (сухой)", 70], ["Яйца куриные", 110], ["Горошек консервированный", 80], ["Соевый соус", 10]], "Обжарьте готовый рис с яйцом и горошком."], ["🦐", "Паста с креветками", 20, [["Макароны (сухие)", 80], ["Креветки", 120], ["Чеснок", 8], ["Масло оливковое", 10]], "Обжарьте креветки с чесноком и смешайте с пастой."], ["🥦", "Запеканка с брокколи", 35, [["Брокколи", 200], ["Яйца куриные", 110], ["Молоко 2,5%", 80], ["Сыр твёрдый", 30]], "Залейте брокколи смесью и запекайте 25 минут."], ["🌶", "Фасоль с фаршем", 30, [["Фасоль консервированная", 150], ["Фарш говяжий", 100], ["Помидор", 120], ["Лук", 50]], "Обжарьте фарш, добавьте остальное и тушите 15 минут."], ["🦃", "Индейка с булгуром", 30, [["Индейка филе", 150], ["Булгур (сухой)", 70], ["Перец болгарский", 100], ["Масло оливковое", 5]], "Обжарьте индейку с перцем, булгур отварите."], ["🥬", "Тушёная капуста с курицей", 40, [["Капуста", 300], ["Куриное бедро", 120], ["Морковь", 60], ["Лук", 50]], "Обжарьте курицу, добавьте овощи и тушите 30 минут."]];
 const PLAN={
  work:[['07:00','07:15','Подъём, стакан воды','FIXED'],['07:30','08:30','Завтрак и сборы','FIXED'],['08:45','09:45','Обучение','STUDY'],['10:00','19:00','Работа','WORK'],['13:00','13:30','Обед','FIXED'],['20:00','20:30','Ужин','FIXED'],['23:00','23:15','Отбой','FIXED']],
  train:[['08:00','08:15','Подъём, стакан воды','FIXED'],['08:30','09:00','Завтрак','FIXED'],['10:00','11:00','Тренировка','GYM'],['11:30','13:00','Обучение','STUDY'],['13:00','13:30','Обед','FIXED'],['19:00','19:30','Ужин','FIXED'],['23:00','23:15','Отбой','FIXED']],
@@ -18,7 +20,7 @@ const SPLITS={
  'В':[['c1','Гоблет-присед с гирей','Гиря',4,8],['c2','Выпады с гантелями','Гантели',4,8],['c3','Отжимания','Вес тела',3,10],['c4','Планка, секунды','Вес тела',3,30]]};
 
 const KEY='regime.v1';
-const blank=()=>({days:{},tasks:[],habits:[],goals:[],money:[],custom:{},fridge:[],removed:{},profile:null,set:{kcal:2500,p:170,f:80,c:250,water:2500,study:60,steps:8000,limit:10,price:12}});
+const blank=()=>({days:{},tasks:[],habits:[],goals:[],money:[],custom:{},fridge:[],removed:{},balance:{},name:'',theme:'night',profile:null,set:{kcal:2500,p:170,f:80,c:250,water:2500,study:60,steps:8000,limit:10,price:12}});
 let db=blank();
 const merge=d=>Object.assign(blank(),d,{set:Object.assign(blank().set,d&&d.set)});
 try{db=merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -31,7 +33,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmt=(k,o)=>new Date(k+'T12:00').toLocaleDateString('ru-RU',o);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:0};
 const r1=n=>Math.round(n*10)/10;
-let ui={menu:0,edit:false,tab:'day',date:iso(new Date()),split:'А',equip:'Все',range:30,food:'diary',meal:'Завтрак',grams:100,q:'',off:[]};
+let ui={view:'day',pick:null,undo:'',period:7,ex:'',fq:'',rq:'',ready:false,open:-1,cat:'Из моего списка',menu:0,edit:false,tab:'day',date:iso(new Date()),split:'А',equip:'Все',range:30,food:'diary',meal:'Завтрак',grams:100,q:'',off:[]};
 
 const blankDay=k=>({type:[0,6].includes(new Date(k+'T12:00').getDay())?'rest':'work',transport:'car',done:{},sets:{},food:[],water:0,steps:0,akcal:0,mins:0,study:0,smokes:0,weight:0,note:''});
 const peek=k=>db.days[k]||blankDay(k);
@@ -41,7 +43,7 @@ function schedule(k){
   const d=peek(k);
   const base=PLAN[d.type].map((b,i)=>({id:d.type+i,from:b[0],to:b[1],title:b[2],tag:b[3]}));
   const wd=new Date(k+'T12:00').getDay();
-  const own=db.tasks.filter(t=>t.days&&t.days.length?k>=t.date&&t.days.includes(wd):t.date===k).map(t=>({...t,tag:'TASK',own:true}));
+  const own=db.tasks.filter(t=>t.days&&t.days.length?k>=t.date&&t.days.includes(wd):t.date===k).map(t=>({...t,tag:t.tag||'TASK',own:true}));
   const gone=b=>{const r=db.removed[b.id];return r&&((r.from&&k>=r.from)||(r.skip||[]).includes(k))};
   return base.concat(own).filter(b=>!gone(b)).sort((a,b)=>a.from.localeCompare(b.from));
 }
@@ -179,12 +181,179 @@ function menuCard(){
   return `<section><h2>Что и сколько съесть</h2>${seg('menu',ui.menu,[[0,'Меню 1'],[1,'Меню 2']])}${m.meals.map(([name,list])=>`<div class="row"><div class="grow"><b>${name}</b>${list.map(([n,g])=>`<div class="flex between"><span>${n}</span><span class="mono lime">${g} г</span></div>`).join('')}</div><button data-a="plan" data-v="${name}" aria-label="Добавить в дневник">+</button></div>`).join('')}<p class="lb" style="margin-top:8px">Итого ≈ ${m.sum(0)} ккал · Б ${m.sum(1)} · Ж ${m.sum(2)} · У ${m.sum(3)}. Крупы взвешивать сухими. «+» добавит приём в дневник.</p></section>`;
 }
 
+const STAPLE=['Масло оливковое','Масло подсолнечное','Чеснок','Лимон','Соевый соус'];
+const low=x=>String(x).toLowerCase().replace(/ё/g,'е');
+function fridgeList(){
+  const q=low(ui.fq);
+  const names=Object.entries(CATS).filter(([c])=>!c.includes('Готовые')).flatMap(x=>x[1]);
+  const list=q?names.filter(n=>low(n).includes(q)):[...new Set([...db.fridge,...RECIPES.flatMap(r=>r[3].map(i=>i[0]))])].filter(n=>!STAPLE.includes(n));
+  return list.slice(0,q?20:60).map(n=>`<button class="chip ${db.fridge.includes(n)?'on':''}" data-a="fridge" data-v="${n}">${n}</button>`).join('')||'<span class="lb">Нет такого продукта</span>';
+}
+function recipeList(){
+  const q=low(ui.rq),all=foods();
+  const rows=RECIPES.map((r,id)=>{const miss=r[3].map(i=>i[0]).filter(n=>!STAPLE.includes(n)&&!db.fridge.includes(n));return {r,id,miss,have:r[3].length-miss.length}})
+    .filter(x=>!q||low(x.r[1]+' '+x.r[3].map(i=>i[0]).join(' ')).includes(q))
+    .filter(x=>!ui.ready||!x.miss.length)
+    .sort((a,b)=>db.fridge.length?a.miss.length-b.miss.length||b.have-a.have:0);
+  return rows.map(({r:[e,name,min,ing,how],id,miss})=>{const t=i=>Math.round(ing.reduce((a,[n,g])=>a+all[n][i]*g/100,0));
+    return `<article class="recipe ${miss.length?'':'ready'}"><button class="rhead" data-a="open" data-v="${id}" aria-expanded="${ui.open===id}"><span class="emo">${e}</span><span class="grow"><b>${name}</b><span class="lb">${min} мин · ${t(0)} ккал · белок ${t(1)} г</span><span class="${miss.length?'lb':'lime'}">${miss.length?'Не хватает: '+miss.join(', '):'✓ Всё есть'}</span></span></button>${ui.open===id?`<div class="rbody">${ing.map(([n,g])=>`<div class="flex between"><span>${n}</span><span class="mono lime">${g} г</span></div>`).join('')}<p style="margin:10px 0">${how}</p><button class="on" data-a="cook" data-v="${id}" style="width:100%">Съел: добавить в дневник</button></div>`:''}</article>`}).join('')||'<span class="lb">Ничего не найдено</span>';
+}
+function fridgeView(){
+  const web='https://yandex.ru/search/?text='+encodeURIComponent('рецепт из '+(db.fridge.join(', ')||ui.rq||'простых продуктов'));
+  return `<section><h2>Что есть дома · выбрано ${db.fridge.length}</h2><input data-i="fq" placeholder="Найти продукт" value="${esc(ui.fq)}" style="width:100%"><div class="flex" id="fridge" style="margin-top:8px">${fridgeList()}</div>${db.fridge.length?'<button data-a="clear" style="margin-top:8px">Очистить</button>':''}</section>
+  <section><h2>Рецепты</h2><input data-i="rq" placeholder="Название или продукт" value="${esc(ui.rq)}" style="width:100%"><div class="flex" style="margin:8px 0"><button class="grow ${ui.ready?'on':''}" data-a="ready">Только из того, что есть</button></div><div id="recipes">${recipeList()}</div>
+  <p style="margin-top:12px"><a href="${web}" target="_blank" rel="noopener">Искать ещё рецепты в интернете →</a></p></section>`;
+}
+
+// ---------- итоги ----------
+const span=(end,n)=>[...Array(n)].map((_,i)=>add(end,i-n+1));
+function totals(keys){
+  const t={done:0,planned:0,work:0,study:0,sets:0,reps:0,volume:0,workouts:0,steps:0,stepDays:0,kcal:0,prot:0,foodDays:0,smokes:0,days:0};
+  for(const k of keys){const d=db.days[k];if(!d)continue;t.days++;
+    const list=schedule(k);t.planned+=list.length;
+    list.filter(b=>d.done[b.id]).forEach(b=>{t.done++;if(b.tag==='WORK')t.work+=(mins(b.to)-mins(b.from))/60});
+    t.study+=d.study/60;t.smokes+=d.smokes;
+    const sets=Object.values(d.sets).flatMap(Object.values);if(sets.length)t.workouts++;
+    sets.forEach(x=>{t.sets++;t.reps+=x.r;t.volume+=x.w*x.r});
+    if(d.steps){t.steps+=d.steps;t.stepDays++}
+    if(d.food.length){t.foodDays++;t.kcal+=d.food.reduce((a,x)=>a+x.n[0],0);t.prot+=d.food.reduce((a,x)=>a+x.n[1],0)}
+  }
+  t.pct=t.planned?t.done/t.planned*100:0;return t;
+}
+const nice=n=>Math.round(n*10)/10;
+function diff(now,was,less){
+  const d=nice(now-was);
+  if(!was)return '<span class="lb">не с чем сравнить</span>';
+  if(!d)return '<span class="lb">без изменений</span>';
+  return `<span class="${(d<0)===!!less?'lime':'acc'}">${d>0?'▲ +':'▼ '}${d.toLocaleString('ru-RU')}</span>`;
+}
+const stat=(label,value,delta)=>`<div class="tile"><span class="lb">${label}</span><b>${value}</b><small>${delta}</small></div>`;
+const short=k=>fmt(k,{day:'numeric',month:'short'});
+function weightCard(keys){
+  const all=Object.keys(db.days).filter(k=>db.days[k].weight&&k<=ui.date).sort();
+  const pts=all.filter(k=>k>=keys[0]).map(k=>[db.days[k].weight,short(k)]);
+  const first=all.length?db.days[all[0]].weight:0,cur=all.length?db.days[all.at(-1)].weight:0,target=db.set.target||0,waist=Object.keys(db.days).filter(k=>db.days[k].waist&&k<=ui.date).sort();
+  // темп по записям за последние 28 дней, только если между ними не меньше недели
+  const recent=all.filter(k=>k>=add(ui.date,-28));
+  const gap=recent.length>1?(new Date(recent.at(-1))-new Date(recent[0]))/864e5:0;
+  const rate=gap>=7?(cur-db.days[recent[0]].weight)/gap*7:null;
+  let goal='Задайте целевой вес, чтобы видеть, сколько осталось';
+  let progress=0;
+  if(target&&cur){
+    const left=nice(cur-target);progress=Math.abs(first-target)<.05?(Math.abs(left)<.05?1:0):clamp((first-cur)/(first-target));
+    const weeks=rate&&Math.sign(rate)===-Math.sign(left)&&Math.abs(rate)>.05?Math.ceil(Math.abs(left/rate)):0;
+    goal=Math.abs(left)<.05?'Цель достигнута 🎉':`До цели ${Math.abs(left)} кг`+(weeks&&weeks<200?` · при таком темпе около ${weeks} нед.`:'');
+  }
+  return `<section><h2>Вес и тело</h2><div class="tiles">${tile(cur||'—','Сейчас, кг')}${tile(cur?(cur>first?'+':'')+nice(cur-first):'—','С начала, кг')}${tile(rate===null?'—':(rate>0?'+':'')+nice(rate),'Кг в неделю')}</div>
+  ${lineChart(pts,'#c2f261','Вес')}<div class="bar" style="--c:var(--lime)"><i style="width:${progress*100}%"></i></div><p class="lb" style="margin-top:6px">${goal}</p>
+  ${rate!==null&&cur&&rate<-cur*.01?'<p class="acc">Вес уходит быстрее 1% в неделю. Это слишком резко: увеличьте калории или посоветуйтесь с врачом.</p>':''}
+  ${lineChart(waist.filter(k=>k>=keys[0]).map(k=>[db.days[k].waist,short(k)]),'#ffb800','Талия, см')}
+  <div class="flex" style="margin-top:10px"><button class="grow" data-a="weight">+ Вес</button><button class="grow" data-a="waist">+ Талия</button><button class="grow out" data-a="target">Цель${target?': '+target+' кг':''}</button></div></section>`;
+}
+function exerciseCard(){
+  const rows=Object.values(SPLITS).flat().map(([id,name,eq])=>{
+    const h=Object.keys(db.days).filter(k=>k<=ui.date&&db.days[k].sets[id]).sort().map(k=>{const a=Object.values(db.days[k].sets[id]);return {k,w:Math.max(...a.map(x=>x.w)),r:Math.max(...a.map(x=>x.r)),total:a.reduce((q,x)=>q+x.r,0)}});
+    if(!h.length)return '';
+    const weighted=h.some(x=>x.w>0),val=x=>weighted?x.w:x.total,unit=weighted?'кг':id==='c4'?'сек':id==='a4'?'мин':'повт';
+    const best=Math.max(...h.map(val)),start=val(h[0]),now=val(h.at(-1)),up=nice(now-start);
+    return `<div class="ex"><button class="rhead" data-a="exopen" data-v="${id}" aria-expanded="${ui.ex===id}"><span class="grow"><b>${name}</b><span class="lb">${h.length} трен. · рекорд ${best} ${unit}${weighted?' × '+Math.max(...h.filter(x=>x.w===best).map(x=>x.r)):''}</span></span><span class="${up>0?'lime':up<0?'acc':'lb'}">${up>0?'+':''}${up} ${unit}</span></button>${ui.ex===id?`<div>${lineChart(h.slice(-20).map(x=>[val(x),short(x.k)]),'#ff2d6f',name)}</div>`:''}</div>`}).join('');
+  return `<section><h2>Упражнения · нажмите, чтобы увидеть график</h2>${rows||'<span class="lb">Отметьте подходы во вкладке «Форма», и здесь появится прогресс</span>'}</section>`;
+}
+
+// ---------- приветствие, темы ----------
+const THEMES=[['night','Ночь','#ff4500'],['sunset','Закат','#ffb02e'],['ocean','Океан','#35d0ff'],['forest','Лес','#8be05a'],['berry','Ягоды','#ff5ca8'],['violet','Космос','#a78bff']];
+function hello(d){
+  const h=new Date().getHours(),g=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+  return `<section><div class="flex between"><button class="hi" data-a="name">${g}${db.name?', '+esc(db.name):''}</button><span style="font-size:34px">${h>=6&&h<19?'☀️':'🌙'}</span></div>
+  <h2 style="margin-top:12px">Настроение</h2><div class="moods">${['😞','🙁','😐','🙂','😄'].map((e,i)=>`<button data-a="mood" data-v="${i+1}" class="${d.mood===i+1?'on':''}" aria-label="${i+1} из 5">${e}</button>`).join('')}</div>
+  <div class="flex between" style="margin-top:12px"><span>😴 Сон: <b>${d.sleep||0} ч</b></span><span><button data-a="sleep" data-v="-0.5">−</button> <button data-a="sleep" data-v="0.5">+</button></span></div>
+  <h2 style="margin-top:14px">Оформление</h2><div class="swatches">${THEMES.map(([id,n,c])=>`<button data-a="theme" data-v="${id}" class="sw ${db.theme===id?'sel':''}" data-t="${id}" style="--sw:${c}">${n}</button>`).join('')}</div></section>`;
+}
+// ---------- неделя с перетаскиванием ----------
+const HOUR=40;
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const monday=k=>add(k,-((new Date(k+'T12:00').getDay()+6)%7));
+function lanes(list){ // пересекающиеся дела ставим рядом
+  const out=[],ends=[];let group=[],end=0;
+  const close=()=>{group.forEach(x=>x.n=ends.length);group=[];ends.length=0};
+  for(const b of list){const a=mins(b.from),z=Math.max(mins(b.to),a+30);
+    if(a>=end)close();
+    let i=ends.findIndex(e=>e<=a);if(i<0)i=ends.length;ends[i]=z;end=Math.max(end,z);
+    const x={b,a,z,i};group.push(x);out.push(x)}
+  close();return out;
+}
+function weekView(){
+  const days=span(add(monday(ui.date),6),7),lists=days.map(schedule);
+  const first=Math.min(6,...lists.flat().map(b=>Math.floor(mins(b.from)/60))),today=iso(new Date());
+  let picked='';
+  const cols=days.map((k,n)=>{const d=peek(k);return `<div class="col-day" data-day="${k}">${lanes(lists[n]).map(({b,a,z,i,n:count})=>{
+    const sel=ui.pick&&ui.pick.id===b.id&&ui.pick.date===k;if(sel)picked=pickCard(b,k,days);
+    return `<div class="ev ${b.tag} ${d.done[b.id]?'done':''} ${sel?'sel':''}" role="button" tabindex="0" data-id="${b.id}" data-day="${k}" aria-label="${esc(b.title)} ${b.from}" style="top:${(a/60-first)*HOUR}px;height:${(z-a)/60*HOUR-2}px;left:${Math.min(i,2)*30}%;width:${100-Math.min(i,2)*30}%;z-index:${i+1}">${esc(b.title)}</div>`}).join('')}</div>`}).join('');
+  return `<section class="weekbox"><p class="lb">Удерживайте дело и тяните на другой день или время. Нажатие открывает действия.</p>
+  <div class="whead"><span></span>${days.map(k=>`<button data-a="goday" data-v="${k}" class="${k===today?'on':''}">${fmt(k,{weekday:'short'})}<b>${+k.slice(8)}</b></button>`).join('')}</div>
+  <div class="wgrid" style="height:${(24-first)*HOUR}px"><div class="hours">${[...Array(24-first)].map((_,i)=>`<span style="top:${i*HOUR}px">${first+i}</span>`).join('')}</div>${cols}</div></section>`+picked+
+  (ui.undo?'<section><button class="out" data-a="undo" style="width:100%">↩ Отменить перенос</button></section>':'');
+}
+function pickCard(b,k,days){
+  return `<section class="pick"><h2>Выбрано</h2><b style="font-size:19px">${esc(b.title)}</b><div class="lb">${fmt(k,{weekday:'long',day:'numeric'})} · ${b.from}–${b.to}</div>
+  <div class="flex" style="margin-top:10px"><button class="grow on" data-a="evdone">${peek(k).done[b.id]?'Снять отметку':'Выполнено'}</button><button data-a="shift" data-v="-15">−15 мин</button><button data-a="shift" data-v="15">+15 мин</button></div>
+  <div class="wd7">${days.map(x=>`<button data-a="today2" data-v="${x}" class="${x===k?'on':''}" aria-label="Перенести на ${x}">${fmt(x,{weekday:'short'})}</button>`).join('')}</div></section>`;
+}
+// перенос только этого раза: повторы и пункты распорядка на других днях не меняются
+function moveEvent(id,from,to,start){
+  const b=schedule(from).find(x=>x.id===id);if(!b)return;
+  const len=Math.max(15,mins(b.to)-mins(b.from));
+  start=Math.max(0,Math.min(1439-len,Math.round(start/15)*15));
+  if(from===to&&start===mins(b.from))return;
+  ui.undo=JSON.stringify([db.tasks,db.removed,db.days]);
+  const done=peek(from).done[id];
+  let t=db.tasks.find(x=>x.id===id&&!(x.days&&x.days.length));
+  if(!t){(db.removed[id]||(db.removed[id]={skip:[]})).skip.push(from);t={id:uid(),title:b.title,tag:b.tag};db.tasks.push(t)}
+  if(done)delete db.days[from].done[id];
+  Object.assign(t,{date:to,from:hhmm(start),to:hhmm(start+len),days:[]});
+  if(done)(db.days[to]||(db.days[to]=blankDay(to))).done[t.id]=1;
+  if(ui.pick)ui.pick={id:t.id,date:to};
+  save();
+}
+// ---------- колесо баланса ----------
+const SPHERES=[['Здоровье','#ff5a5a'],['Работа','#ff9f1a'],['Деньги','#ffd21a'],['Учёба','#8be05a'],['Семья','#35d0ff'],['Друзья','#5a8cff'],['Отдых','#a78bff'],['Я','#ff5ca8']];
+function wheel(){
+  const pt=(r,a)=>`${(150+r*Math.cos(a)).toFixed(1)} ${(150+r*Math.sin(a)).toFixed(1)}`,step=Math.PI/4;
+  const petals=SPHERES.map(([n,c],i)=>{const r=(db.balance[n]||5)*9.5,a=i*step-Math.PI/2,z=a+step;return `<path d="M150 150L${pt(r,a)}A${r} ${r} 0 0 1 ${pt(r,z)}Z" fill="${c}" opacity=".85"/><text x="${150+120*Math.cos(a+step/2)}" y="${154+120*Math.sin(a+step/2)}" text-anchor="middle">${n}</text>`}).join('');
+  return `<section><h2>Колесо баланса</h2><svg class="wheel" viewBox="-10 0 320 300" role="img" aria-label="Колесо баланса"><circle cx="150" cy="150" r="95" fill="none" stroke="#ffffff22"/><circle cx="150" cy="150" r="47" fill="none" stroke="#ffffff18"/>${petals}</svg>
+  ${SPHERES.map(([n,c])=>`<label class="slide"><span>${n}</span><input type="range" min="1" max="10" value="${db.balance[n]||5}" data-i="bal" data-n="${n}" style="accent-color:${c}"><b>${db.balance[n]||5}</b></label>`).join('')}</section>`;
+}
+
 const V={
+stats(){
+  const n=ui.period,keys=span(ui.date,n),a=totals(keys),b=totals(span(add(ui.date,-n),n));
+  const avg=(t,x,c)=>t[c]?Math.round(t[x]/t[c]):0;
+  const series=(f,label,color)=>{ // по дням за 7, по неделям дальше
+    const groups=n===7?keys.map(k=>[k]):[...Array(Math.ceil(n/7))].map((_,i,q)=>span(add(ui.date,-7*(q.length-1-i)),7));
+    const v=groups.map(g=>[f(totals(g)),n===7?fmt(g[0],{weekday:'short'}):+g[6].slice(8)]);
+    return `<h2 style="margin-top:14px">${label}</h2>${chart(v,Math.max(1,...v.map(x=>x[0])),label)}`;
+  };
+  return head('Итоги <s>// прогресс</s>','сравнение с прошлым периодом')+
+  `<section>${seg('period',n,[[7,'7 дней'],[30,'30 дней'],[90,'90 дней']])}<div class="tiles" style="--n:2">
+   ${stat('Дела выполнены',Math.round(a.pct)+'%',diff(Math.round(a.pct),Math.round(b.pct)))}${stat('Тренировки',a.workouts,diff(a.workouts,b.workouts))}
+   ${stat('Работа, ч',nice(a.work),diff(a.work,b.work))}${stat('Обучение, ч',nice(a.study),diff(a.study,b.study))}
+   ${stat('Поднято, кг',Math.round(a.volume).toLocaleString('ru-RU'),diff(Math.round(a.volume),Math.round(b.volume)))}${stat('Повторы',a.reps,diff(a.reps,b.reps))}
+   ${stat('Шаги в день',avg(a,'steps','stepDays'),diff(avg(a,'steps','stepDays'),avg(b,'steps','stepDays')))}${stat('Сигареты',a.smokes,diff(a.smokes,b.smokes,true))}</div></section>`+
+  weightCard(keys)+
+  `<section><h2>Питание · в дни с записями</h2><div class="tiles">${tile(a.foodDays,'Дней в дневнике')}${tile(avg(a,'kcal','foodDays'),`Ккал в день / ${db.set.kcal}`,avg(a,'kcal','foodDays')/db.set.kcal)}${tile(avg(a,'prot','foodDays'),`Белок, г / ${db.set.p}`,avg(a,'prot','foodDays')/db.set.p,'var(--lime)')}</div>
+   ${series(t=>t.foodDays?Math.round(t.kcal/t.foodDays):0,'Калории в среднем')}</section>
+  <section><h2>Работа и учёба</h2>${series(t=>nice(t.work),'Часы работы')}${series(t=>nice(t.study),'Часы обучения')}<p class="lb" style="margin-top:8px">Часы работы считаются по отмеченным блокам «Работа»</p></section>
+  <section><h2>Тренировки</h2>${series(t=>Math.round(t.volume),'Поднятый вес, кг')}${series(t=>t.reps,'Повторы')}</section>`+
+  exerciseCard()+
+  `<section><h2>Привычки за период</h2>${db.habits.map(h=>{const c=keys.filter(k=>h.done.includes(k)).length;return `<div class="row"><div class="grow">${esc(h.title)}<div class="bar" style="--c:var(--lime)"><i style="width:${c/n*100}%"></i></div></div><span class="mono">${c}/${n}</span></div>`}).join('')||'<span class="lb">Добавьте привычки во вкладке «Рост»</span>'}</section>`;
+},
 day(){
   const d=peek(ui.date),s=score(ui.date),list=schedule(ui.date),done=list.filter(b=>d.done[b.id]).length;
   const now=new Date().toTimeString().slice(0,5);
   const next=ui.date===iso(new Date())&&list.find(b=>!d.done[b.id]&&b.to>now);
-  return head('Новая жизнь <i>//</i> <s>режим</s>','день · планер')+holiday()+levelCard()+
+  const top=head('Новая жизнь <i>//</i> <s>режим</s>','день · планер')+`<section>${seg('view',ui.view,[['day','День'],['week','Неделя']])}</section>`;
+  if(ui.view==='week') return top+weekView();
+  return top+hello(d)+holiday()+levelCard()+
   `<section><div class="flex">${rings([[s.dis/10,'#c2f261'],[s.edu/10,'#fff'],[s.fit/10,'#ff4500']],s.all.toFixed(1),'из 10')}
    <div class="grow"><h2>Рост дня</h2><div>Выполнено ${done} из ${list.length}</div>${next?`<div class="acc">Дальше: ${next.from} ${esc(next.title)}</div>`:''}</div></div>
    <div class="tiles" style="margin-top:12px">${tile(s.dis.toFixed(1),'Дисциплина',s.dis/10,'var(--lime)')}${tile(s.edu.toFixed(1),'Обучение',s.edu/10,'#fff')}${tile(s.fit.toFixed(1),'Форма',s.fit/10,'var(--acc)')}</div></section>
@@ -208,13 +377,12 @@ food(){
   `+menuCard()+`
   <section><h2>Добавить еду</h2><div class="flex"><select data-i="meal" class="grow">${['Завтрак','Обед','Ужин','Перекус'].map(m=>`<option ${m===ui.meal?'selected':''}>${m}</option>`).join('')}</select><input data-i="grams" type="number" inputmode="numeric" value="${ui.grams}" style="width:90px" aria-label="Граммы"><span class="lb">г</span></div>
    <input data-i="q" placeholder="Поиск продукта" value="${esc(ui.q)}" style="width:100%;margin-top:8px">
-   <div class="flex" style="margin-top:8px"><button class="grow" data-a="off">Искать в Open Food Facts</button><button class="grow out" data-a="barcode">Штрихкод</button></div>
-   <div class="list" id="found">${found()}</div><button data-a="own" style="margin-top:8px;width:100%">+ Свой продукт</button></section>
+   <div class="flex" style="margin-top:8px"><button class="grow" data-a="off">Товары из магазина</button><button class="grow out" data-a="barcode">Штрихкод</button></div>
+   <div class="cats">${[...Object.keys(CATS),'Мои'].map(c=>`<button class="chip ${ui.cat===c?'on':''}" data-a="cat" data-v="${c}">${c}</button>`).join('')}</div><div class="list" id="found">${found()}</div><button data-a="own" style="margin-top:8px;width:100%">+ Свой продукт</button></section>
   <section><h2>Съедено ${k} ккал</h2>${d.food.length?d.food.map(x=>`<div class="row"><div class="grow">${esc(x.name)}<div class="lb">${x.meal} · ${x.g} г · ${Math.round(x.n[0])} ккал</div></div><button class="x" data-a="unfood" data-v="${x.id}">✕</button></div>`).join(''):'<span class="lb">Пока пусто</span>'}</section>
   <section><h2>Вода${d.type==='train'?' · +500 мл за тренировку':''}</h2><div class="tank"><div style="height:${clamp(d.water/water)*100}%"></div><b>${Math.round(d.water/water*100)}%</b></div><div class="flex"><span class="grow mono lime">${d.water} / ${water} мл</span><button data-a="water" data-v="-250">−250</button><button data-a="water" data-v="250">+250</button><button data-a="water" data-v="500">+500</button></div><div class="bar" style="--c:var(--lime)"><i style="width:${d.water/water*100}%"></i></div></section>
-  <section><h2>Микроэлементы · оценка</h2><div class="tiles" style="--n:2">${[['Витамин D3, мкг',4,15],['Железо, мг',5,10],['Магний, мг',6,400],['Калий, мг',7,3500]].map(([l,i,g])=>tile(`${r1(sum(i))}<small class="lb"> / ${g}</small>`,l,sum(i)/g)).join('')}</div></section>`;
-  else body=`<section><h2>Что есть в холодильнике</h2><div class="flex">${Object.keys(FOODS).map(n=>`<button data-a="fridge" data-v="${n}" class="${db.fridge.includes(n)?'on':''}">${n}</button>`).join('')}</div></section>
-  <section><h2>Рецепты</h2>${RECIPES.map(([n,i])=>[n,i,i.filter(x=>!db.fridge.includes(x))]).sort((a,b)=>a[2].length-b[2].length).map(([n,i,m])=>`<div class="row"><div class="grow">${n}<div class="lb">${i.join(' · ')}</div></div><span class="${m.length?'lb':'lime'}">${m.length?'не хватает '+m.length:'всё есть'}</span></div>`).join('')}</section>`;
+  <section><h2>Микроэлементы · только по «моему списку»</h2><div class="tiles" style="--n:2">${[['Витамин D3, мкг',4,15],['Железо, мг',5,10],['Магний, мг',6,400],['Калий, мг',7,3500]].map(([l,i,g])=>tile(`${r1(sum(i))}<small class="lb"> / ${g}</small>`,l,sum(i)/g)).join('')}</div></section>`;
+  else body=fridgeView();
   return head('Питание <s>// дневник</s>','калории · вода')+`<section>${seg('foodtab',ui.food,[['diary','Дневник калорий'],['fridge','Рецепты · холодильник']])}</section>`+body;
 },
 fit(){
@@ -263,15 +431,17 @@ grow(){
    <form class="flex" data-f="goal" style="margin-top:8px"><input name="title" class="grow" placeholder="Новая цель" required><button class="on">+</button></form></section>
   <section><h2>Деньги за месяц · баланс ${bal.toLocaleString('ru-RU')} ₽</h2>${money.map(m=>`<div class="row"><div class="grow">${esc(m.title)}</div><span class="mono ${m.sum>0?'lime':'acc'}">${m.sum>0?'+':''}${m.sum.toLocaleString('ru-RU')}</span><button class="x" data-a="del" data-l="money" data-v="${m.id}">✕</button></div>`).join('')}
    <form class="flex" data-f="money" style="margin-top:8px"><input name="title" placeholder="На что / откуда" required style="flex:1 1 100%"><input name="sum" inputmode="decimal" placeholder="Сумма" required class="grow"><select name="sign"><option value="-1">Расход</option><option value="1">Доход</option></select><button class="on">+</button></form></section>
+  `+wheel()+`
   <section><h2>Достижения</h2><div class="tiles" style="--n:2">${badges(stats()).map(([n,text,v,goal])=>`<div class="tile badge ${v>=goal?'got':''}"><b>${v>=goal?'★':'☆'}</b>${n}<span class="lb">${text} · ${Math.min(v,goal)}/${goal}</span><div class="bar" style="--c:var(--lime)"><i style="width:${v/goal*100}%"></i></div></div>`).join('')}</div></section>
-  <section><h2>Резервная копия</h2><div class="flex"><button class="grow" data-a="export">Сохранить</button><button class="grow" data-a="import">Восстановить</button></div></section>`;
+  <section><h2>Перенос данных</h2><p class="lb" style="margin-bottom:8px">1. «Сохранить» на старом устройстве. 2. Передайте файл по AirDrop. 3. «Восстановить» на новом.</p><div class="flex"><button class="grow" data-a="export">Сохранить</button><button class="grow" data-a="import">Восстановить</button></div></section>`;
 }};
 
 function foods(){return {...db.custom,...FOODS}}
 function found(){
-  const q=ui.q.toLowerCase();
-  const local=Object.entries(foods()).filter(([n])=>n.toLowerCase().includes(q));
-  return local.concat(ui.off).map(([n,v])=>`<button data-a="eat" data-v="${esc(n)}">${esc(n)} <span class="lb">${Math.round(v[0])} ккал/100 г</span></button>`).join('')||'<button disabled>Ничего не найдено</button>';
+  const q=low(ui.q.trim());
+  const all=foods();
+  const names=q?Object.keys(all).filter(n=>low(n).includes(q)).sort((a,b)=>low(b).startsWith(q)-low(a).startsWith(q)):(ui.cat==='Мои'?Object.keys(db.custom):CATS[ui.cat]||[]);
+  return names.slice(0,40).map(n=>[n,all[n]]).concat(ui.off).map(([n,v])=>`<button data-a="eat" data-v="${esc(n)}"><span class="grow">${esc(n)}<span class="lb">Б ${r1(v[1])} · Ж ${r1(v[2])} · У ${r1(v[3])}</span></span><b>${Math.round(v[0])}</b></button>`).join('')||'<button data-a="off">Нет в базе. Искать в интернете</button>';
 }
 const fromOff=p=>{const n=p.nutriments||{},g=k=>num(n[k+'_100g']);
   return p.product_name&&n['energy-kcal_100g']!==undefined?[p.product_name,[g('energy-kcal'),g('proteins'),g('fat'),g('carbohydrates'),g('vitamin-d')*1e6,g('iron')*1e3,g('magnesium')*1e3,g('potassium')*1e3]]:null};
@@ -299,14 +469,31 @@ const A={
   edit:()=>ui.edit=true, menu:v=>ui.menu=+v,
   effort:(v,el)=>{const d=day();(d.effort||(d.effort={}))[el.dataset.i2]=v},
   plan:v=>{const all=foods();for(const [n,g] of menu(ui.menu).meals.find(m=>m[0]===v)[1])day().food.push({id:uid(),name:n,meal:v,g,n:all[n].map(x=>x*g/100)})},
+  period:v=>ui.period=+v, exopen:v=>ui.ex=ui.ex===v?'':v,
+  waist:()=>askNum('Обхват талии, см',day(),'waist'),
+  target:()=>{const a=ask('Целевой вес, кг (0 — убрать)',db.set.target||'');if(a===null)return;const v=num(a),h=db.profile&&db.profile.height;
+    if(v&&h&&v<18.5*(h/100)**2){alert('Это ниже здорового веса для вашего роста. Такую цель лучше обсудить с врачом.');return}db.set.target=v},
+  view:v=>{ui.view=v;ui.pick=null},
+  goday:v=>{ui.date=v;ui.view='day'},
+  name:()=>{const n=prompt('Как вас называть?',db.name);if(n!==null)db.name=n.trim().slice(0,30)},
+  mood:v=>day().mood=+v, sleep:v=>{const d=day();d.sleep=Math.max(0,Math.min(16,(d.sleep||0)+ +v))},
+  theme:v=>db.theme=v,
+  evdone:()=>{const {id,date}=ui.pick,d=db.days[date]||(db.days[date]=blankDay(date));d.done[id]?delete d.done[id]:d.done[id]=1},
+  shift:v=>{const {id,date}=ui.pick,b=schedule(date).find(x=>x.id===id);moveEvent(id,date,date,mins(b.from)+ +v)},
+  today2:v=>{const {id,date}=ui.pick,b=schedule(date).find(x=>x.id===id);moveEvent(id,date,v,mins(b.from))},
+  undo:()=>{[db.tasks,db.removed,db.days]=JSON.parse(ui.undo);ui.undo='';ui.pick=null},
   foodtab:v=>ui.food=v,
   eat:v=>{const n=foods()[v]||(ui.off.find(x=>x[0]===v)||[])[1];if(!n||!ui.grams)return;day().food.push({id:uid(),name:v,meal:ui.meal,g:ui.grams,n:n.map(x=>x*ui.grams/100)})},
   unfood:v=>{const d=day();d.food=d.food.filter(x=>x.id!==v)},
-  off:()=>{if(ui.q.trim())off('https://world.openfoodfacts.org/cgi/search.pl?json=1&search_simple=1&action=process&page_size=15&search_terms='+encodeURIComponent(ui.q))},
+  off:()=>{if(ui.q.trim())off('https://ru.openfoodfacts.org/cgi/search.pl?json=1&search_simple=1&action=process&page_size=15&search_terms='+encodeURIComponent(ui.q))},
   barcode:()=>{const c=ask('Введите цифры штрихкода','');if(c)off(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(c)}.json`)},
   own:()=>{const n=ask('Название продукта','');if(!n)return;const a=ask('На 100 г: ккал белки жиры углеводы (через пробел)','');if(!a)return;const v=a.split(/\s+/).map(num);db.custom[n]=[0,1,2,3,4,5,6,7].map(i=>v[i]||0)},
   goals:()=>{for(const [k,l] of [['kcal','Калории в день'],['p','Белки, г'],['f','Жиры, г'],['c','Углеводы, г'],['water','Вода, мл']])askNum(l,db.set,k)},
   water:v=>{const d=day();d.water=Math.max(0,d.water+ +v)},
+  cat:v=>{ui.cat=v;ui.q='';ui.off=[]},
+  open:v=>ui.open=ui.open===+v?-1:+v, ready:()=>ui.ready=!ui.ready, clear:()=>db.fridge=[],
+  cook:v=>{const all=foods(),[,name,,ing]=RECIPES[+v],n=[0,1,2,3,4,5,6,7].map(i=>ing.reduce((a,[x,g])=>a+all[x][i]*g/100,0));
+    day().food.push({id:uid(),name,meal:ui.meal,g:ing.reduce((a,x)=>a+x[1],0),n});ui.food='diary';alert('Добавлено в дневник: '+name)},
   fridge:v=>db.fridge=db.fridge.includes(v)?db.fridge.filter(x=>x!==v):[...db.fridge,v],
   split:v=>ui.split=v, range:v=>ui.range=+v, equip:v=>ui.equip=v,
   weight:()=>askNum('Вес, кг',day(),'weight'),
@@ -317,7 +504,10 @@ const A={
   habit:(v,el)=>{const h=db.habits.find(x=>x.id===v),k=el.dataset.i2;h.done=h.done.includes(k)?h.done.filter(x=>x!==k):[...h.done,k]},
   goal:(v,el)=>{const g=db.goals.find(x=>x.id===v);g.pct=Math.min(100,Math.max(0,g.pct+ +el.dataset.i2))},
   del:(v,el)=>{if(confirm('Удалить?'))db[el.dataset.l]=db[el.dataset.l].filter(x=>x.id!==v)},
-  export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=`regime-${iso(new Date())}.json`;a.click()},
+  export:async()=>{
+    const name=`regime-${iso(new Date())}.json`,file=new File([JSON.stringify(db)],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click()},
   import:()=>{const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{const x=JSON.parse(t);if(!x.days||!x.set)throw 0;if(confirm('Заменить текущие данные?')){db=merge(x);save();render()}}).catch(()=>alert('Это не файл копии'));f.click()}
 };
 const F={
@@ -331,16 +521,17 @@ const F={
   money:f=>{const s=num(f.sum);if(s)db.money.push({id:uid(),title:f.title,sum:s*+f.sign,date:ui.date})}
 };
 const app=document.getElementById('app');
-const TABS=[['day','День'],['food','Питание'],['fit','Форма'],['smoke','Дым'],['grow','Рост']];
+const ICON={stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',day:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',food:'<path d="M7 3v8M4 3v5a3 3 0 006 0V3M7 11v10M18 21V3c-3 2-4 6-4 10h4"/>',fit:'<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>',smoke:'<path d="M3 16h14v4H3zM20 16v4M17 12c0-3 4-2 4-6"/>',grow:'<path d="M3 20h18M5 16l5-6 4 3 6-8M15 5h5v5"/>'};
+const TABS=[['day','День'],['food','Питание'],['fit','Форма'],['smoke','Дым'],['grow','Рост'],['stats','Итоги']];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOVING='.arc,.bar i,.chart i,.tank>div';
 const prop=el=>el.matches('.arc')?'strokeDashoffset':el.matches('.bar i')?'width':'height';
 let shown='';
 function render(){
-  const y=scrollY,key=ui.tab+ui.date+ui.split+ui.food,enter=key!==shown;shown=key;
+  const y=scrollY,key=ui.tab+ui.date+ui.split+ui.food+ui.view,enter=key!==shown;shown=key;
   const old=[...app.querySelectorAll(MOVING)].map(el=>el.style[prop(el)]);
-  app.innerHTML=V[ui.tab]();
-  document.getElementById('nav').innerHTML=TABS.map(([v,l])=>`<button data-tab="${v}" class="${ui.tab===v?'on':''}">${l}</button>`).join('');
+  app.innerHTML=V[ui.tab]();document.body.dataset.tab=ui.tab;document.body.dataset.theme=db.theme;
+  document.getElementById('nav').innerHTML=TABS.map(([v,l])=>`<button data-tab="${v}" class="${ui.tab===v?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[v]}</svg>${l}</button>`).join('');
   app.className=enter?'enter':'';
   scrollTo(0,y);
   if(calm) return;
@@ -367,12 +558,46 @@ document.addEventListener('click',e=>{
   if(fresh) burst(e.clientX,e.clientY);
   A[a](b.dataset.v,b);save();render();
 });
+app.addEventListener('change',e=>{if(e.target.dataset.i==='bal')render()});
+// перетаскивание: мышью сразу, пальцем после удержания
+let drag=null;
+const openEv=el=>{ui.pick={id:el.dataset.id,date:el.dataset.day};render()};
+function lift(){drag.on=true;drag.el.classList.add('lift');if(navigator.vibrate)navigator.vibrate(10)}
+function drop(){if(!drag)return;clearTimeout(drag.timer);drag.el.classList.remove('lift');drag.el.style.transform='';drag=null}
+app.addEventListener('pointerdown',e=>{const el=e.target.closest('.ev');if(!el||e.button>0)return;
+  drag={el,x:e.clientX,y:e.clientY,on:false,moved:false,mouse:e.pointerType==='mouse',id:e.pointerId};
+  if(!drag.mouse)drag.timer=setTimeout(lift,300);
+});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,far=Math.hypot(dx,dy)>8;
+  if(far)drag.moved=true;
+  if(!drag.on){if(far){if(drag.mouse)lift();else drop()}if(!drag||!drag.on)return}
+  drag.el.style.transform=`translate(${dx}px,${dy}px)`;
+  if(e.clientY<80)scrollBy(0,-12);if(e.clientY>innerHeight-100)scrollBy(0,12);
+});
+addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;
+  const {el,on,moved}=drag;
+  if(on&&moved){
+    const r=el.getBoundingClientRect(),x=r.left+r.width/2;
+    const col=[...document.querySelectorAll('.col-day')].find(c=>{const b=c.getBoundingClientRect();return x>=b.left&&x<b.right});
+    drop();
+    if(col){const first=+document.querySelector('.hours span').textContent;moveEvent(el.dataset.id,el.dataset.day,col.dataset.day,(first+(r.top-col.getBoundingClientRect().top)/HOUR)*60)}
+    render();
+  }else{drop();if(!moved)openEv(el)}
+});
+addEventListener('pointercancel',drop);
+app.addEventListener('touchmove',e=>{if(drag&&drag.on)e.preventDefault()},{passive:false});
+app.addEventListener('contextmenu',e=>{if(e.target.closest('.ev'))e.preventDefault()});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ev'))openEv(e.target)});
 app.addEventListener('submit',e=>{e.preventDefault();if(F[e.target.dataset.f](Object.fromEntries(new FormData(e.target)))===false)return;save();render()});
 app.addEventListener('input',e=>{const i=e.target.dataset.i,v=e.target.value;
   if(i==='all')e.target.form.querySelectorAll('.wd input[name]').forEach(c=>c.checked=e.target.checked);
+  if(i==='bal'){db.balance[e.target.dataset.n]=+v;e.target.nextElementSibling.textContent=v;save()}
   if(i==='note'){day().note=v;save()}
   if(i==='meal')ui.meal=v;
   if(i==='grams')ui.grams=num(v);
+  if(i==='fq'){ui.fq=v;document.getElementById('fridge').innerHTML=fridgeList()}
+  if(i==='rq'){ui.rq=v;document.getElementById('recipes').innerHTML=recipeList()}
   if(i==='q'){ui.q=v;ui.off=[];document.getElementById('found').innerHTML=found()}
 });
 render();
