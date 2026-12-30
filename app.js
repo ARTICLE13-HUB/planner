@@ -324,6 +324,19 @@ function wheel(){
   ${SPHERES.map(([n,c])=>`<label class="slide"><span>${n}</span><input type="range" min="1" max="10" value="${db.balance[n]||5}" data-i="bal" data-n="${n}" style="accent-color:${c}"><b>${db.balance[n]||5}</b></label>`).join('')}</section>`;
 }
 
+// ---------- мои цели ----------
+const goalPct=g=>g.steps&&g.steps.length?Math.round(g.steps.filter(x=>x.done).length/g.steps.length*100):g.pct;
+function goalsView(){
+  return db.goals.map(g=>{const p=goalPct(g),steps=g.steps||[];return `<section><div class="flex between"><b style="font-size:19px" class="grow">${esc(g.title)}</b><span class="mono lime">${p}%</span><button class="x" data-a="del" data-l="goals" data-v="${g.id}" aria-label="Удалить цель">✕</button></div>
+  <div class="bar" style="--c:var(--lime)"><i style="width:${p}%"></i></div>
+  <h2 style="margin-top:12px">Что буду делать</h2><textarea data-i="gplan" data-g="${g.id}" placeholder="Напишите своими словами">${esc(g.plan||'')}</textarea>
+  <label class="flex" style="margin-top:8px"><span class="lb">Срок</span><input type="date" data-i="gdue" data-g="${g.id}" value="${g.due||''}" class="grow"></label>
+  <h2 style="margin-top:12px">Шаги</h2>${steps.map(x=>`<div class="row ${x.done?'ok':''}"><button class="chk ${x.done?'ok':''}" data-a="step" data-v="${g.id}" data-i2="${x.id}">[${x.done?'×':' '}]</button><div class="grow t">${esc(x.title)}</div><button class="x" data-a="unstep" data-v="${g.id}" data-i2="${x.id}" aria-label="Удалить шаг">✕</button></div>`).join('')}
+  <form class="flex" data-f="step" style="margin-top:8px"><input type="hidden" name="goal" value="${g.id}"><input name="title" class="grow" placeholder="Новый шаг" required><button class="on">+</button></form>
+  ${steps.length?'':`<div class="flex" style="margin-top:8px"><span class="lb grow">Без шагов прогресс отмечается вручную</span><button data-a="goal" data-v="${g.id}" data-i2="-10">−</button><button data-a="goal" data-v="${g.id}" data-i2="10">+</button></div>`}</section>`}).join('')+
+  `<section><h2 class="acc">Новая цель</h2><form class="flex" data-f="goal"><input name="title" class="grow" placeholder="Название цели" required><button class="on">Добавить</button></form></section>`;
+}
+
 const V={
 stats(){
   const n=ui.period,keys=span(ui.date,n),a=totals(keys),b=totals(span(add(ui.date,-n),n));
@@ -351,8 +364,9 @@ day(){
   const d=peek(ui.date),s=score(ui.date),list=schedule(ui.date),done=list.filter(b=>d.done[b.id]).length;
   const now=new Date().toTimeString().slice(0,5);
   const next=ui.date===iso(new Date())&&list.find(b=>!d.done[b.id]&&b.to>now);
-  const top=head('Новая жизнь <i>//</i> <s>режим</s>','день · планер')+`<section>${seg('view',ui.view,[['day','День'],['week','Неделя']])}</section>`;
+  const top=head('Новая жизнь <i>//</i> <s>режим</s>','день · планер')+`<section>${seg('view',ui.view,[['day','День'],['week','Неделя'],['goals','Цели']])}</section>`;
   if(ui.view==='week') return top+weekView();
+  if(ui.view==='goals') return top+goalsView();
   return top+hello(d)+holiday()+levelCard()+
   `<section><div class="flex">${rings([[s.dis/10,'#c2f261'],[s.edu/10,'#fff'],[s.fit/10,'#ff4500']],s.all.toFixed(1),'из 10')}
    <div class="grow"><h2>Рост дня</h2><div>Выполнено ${done} из ${list.length}</div>${next?`<div class="acc">Дальше: ${next.from} ${esc(next.title)}</div>`:''}</div></div>
@@ -421,14 +435,13 @@ smoke(){
 },
 grow(){
   const d=peek(ui.date),month=ui.date.slice(0,7),money=db.money.filter(m=>m.date.startsWith(month)),bal=money.reduce((a,m)=>a+m.sum,0);
-  return head('Рост <s>// я</s>','обучение · привычки · цели')+
+  return head('Рост <s>// я</s>','обучение · привычки · деньги')+
   `<section><h2>Фокус-таймер</h2><div class="flex">${[15,25,50].map(m=>`<button class="grow out" data-a="focus" data-v="${m}">${m} мин</button>`).join('')}</div><p class="lb" style="margin-top:8px">Минуты сами добавятся в обучение</p></section>
   <section><h2>Обучение сегодня</h2><div class="flex"><span class="grow mono">${d.study} / ${db.set.study} мин</span><button data-a="study" data-v="-15">−15</button><button data-a="study" data-v="15">+15</button><button data-a="study" data-v="30">+30</button></div><div class="bar"><i style="width:${d.study/db.set.study*100}%"></i></div></section>
   <section><h2>Обучение · неделя, мин</h2>${chart(week().map(k=>[peek(k).study,fmt(k,{weekday:'short'})]),Math.max(db.set.study,...week().map(k=>peek(k).study)),'Минуты')}</section>
   <section><h2>Привычки · 7 дней</h2>${db.habits.map(h=>`<div class="row"><div class="grow">${esc(h.title)}</div>${week().map(k=>`<button data-a="habit" data-v="${h.id}" data-i2="${k}" class="${h.done.includes(k)?'on':''}" style="width:30px;padding:0;min-height:34px;font-size:10px">${+k.slice(8)}</button>`).join('')}<button class="x" data-a="del" data-l="habits" data-v="${h.id}">✕</button></div>`).join('')}
    <form class="flex" data-f="habit" style="margin-top:8px"><input name="title" class="grow" placeholder="Новая привычка" required><button class="on">+</button></form></section>
-  <section><h2>Цели</h2>${db.goals.map(g=>`<div class="row"><div class="grow">${esc(g.title)} · ${g.pct}%<div class="bar" style="--c:var(--lime)"><i style="width:${g.pct}%"></i></div></div><button data-a="goal" data-v="${g.id}" data-i2="-10">−</button><button data-a="goal" data-v="${g.id}" data-i2="10">+</button><button class="x" data-a="del" data-l="goals" data-v="${g.id}">✕</button></div>`).join('')}
-   <form class="flex" data-f="goal" style="margin-top:8px"><input name="title" class="grow" placeholder="Новая цель" required><button class="on">+</button></form></section>
+  
   <section><h2>Деньги за месяц · баланс ${bal.toLocaleString('ru-RU')} ₽</h2>${money.map(m=>`<div class="row"><div class="grow">${esc(m.title)}</div><span class="mono ${m.sum>0?'lime':'acc'}">${m.sum>0?'+':''}${m.sum.toLocaleString('ru-RU')}</span><button class="x" data-a="del" data-l="money" data-v="${m.id}">✕</button></div>`).join('')}
    <form class="flex" data-f="money" style="margin-top:8px"><input name="title" placeholder="На что / откуда" required style="flex:1 1 100%"><input name="sum" inputmode="decimal" placeholder="Сумма" required class="grow"><select name="sign"><option value="-1">Расход</option><option value="1">Доход</option></select><button class="on">+</button></form></section>
   `+wheel()+`
@@ -482,6 +495,8 @@ const A={
   shift:v=>{const {id,date}=ui.pick,b=schedule(date).find(x=>x.id===id);moveEvent(id,date,date,mins(b.from)+ +v)},
   today2:v=>{const {id,date}=ui.pick,b=schedule(date).find(x=>x.id===id);moveEvent(id,date,v,mins(b.from))},
   undo:()=>{[db.tasks,db.removed,db.days]=JSON.parse(ui.undo);ui.undo='';ui.pick=null},
+  step:(v,el)=>{const x=db.goals.find(g=>g.id===v).steps.find(x=>x.id===el.dataset.i2);x.done=!x.done},
+  unstep:(v,el)=>{const g=db.goals.find(g=>g.id===v);if(confirm('Удалить шаг?'))g.steps=g.steps.filter(x=>x.id!==el.dataset.i2)},
   foodtab:v=>ui.food=v,
   eat:v=>{const n=foods()[v]||(ui.off.find(x=>x[0]===v)||[])[1];if(!n||!ui.grams)return;day().food.push({id:uid(),name:v,meal:ui.meal,g:ui.grams,n:n.map(x=>x*ui.grams/100)})},
   unfood:v=>{const d=day();d.food=d.food.filter(x=>x.id!==v)},
@@ -511,6 +526,7 @@ const A={
   import:()=>{const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{const x=JSON.parse(t);if(!x.days||!x.set)throw 0;if(confirm('Заменить текущие данные?')){db=merge(x);save();render()}}).catch(()=>alert('Это не файл копии'));f.click()}
 };
 const F={
+  step:f=>{const g=db.goals.find(x=>x.id===f.goal);(g.steps||(g.steps=[])).push({id:uid(),title:f.title,done:false})},
   profile:f=>{const p={sex:f.sex,age:num(f.age),height:num(f.height),weight:num(f.weight),act:num(f.act),goal:f.goal};
     db.profile=p;const c=calc(p);Object.assign(db.set,{kcal:c.kcal,p:c.p,f:c.f,c:c.c,water:c.water});
     const t=iso(new Date());(db.days[t]||(db.days[t]=blankDay(t))).weight=p.weight;ui.edit=false},
@@ -593,6 +609,7 @@ app.addEventListener('submit',e=>{e.preventDefault();if(F[e.target.dataset.f](Ob
 app.addEventListener('input',e=>{const i=e.target.dataset.i,v=e.target.value;
   if(i==='all')e.target.form.querySelectorAll('.wd input[name]').forEach(c=>c.checked=e.target.checked);
   if(i==='bal'){db.balance[e.target.dataset.n]=+v;e.target.nextElementSibling.textContent=v;save()}
+  if(i==='gplan'||i==='gdue'){db.goals.find(g=>g.id===e.target.dataset.g)[i==='gplan'?'plan':'due']=v;save()}
   if(i==='note'){day().note=v;save()}
   if(i==='meal')ui.meal=v;
   if(i==='grams')ui.grams=num(v);
