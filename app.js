@@ -21,7 +21,7 @@ const SPLITS={
  'В':[['c1','Гоблет-присед с гирей','Гиря',4,8],['c2','Выпады с гантелями','Гантели',4,8],['c3','Отжимания','Вес тела',3,10],['c4','Планка, секунды','Вес тела',3,30]]};
 
 const KEY='regime.v1';
-const blank=()=>({days:{},tasks:[],habits:[],goals:[],money:[],custom:{},fridge:[],removed:{},plans:null,week:['rest','work','work','work','work','work','rest'],balance:{},name:'',theme:'night',profile:null,set:{kcal:2500,p:170,f:80,c:250,water:2500,study:60,steps:8000,limit:10,price:12}});
+const blank=()=>({days:{},tasks:[],habits:[],goals:[],money:[],custom:{},fridge:[],removed:{},todo:[],plans:null,week:['rest','work','work','work','work','work','rest'],balance:{},name:'',theme:'night',profile:null,set:{kcal:2500,p:170,f:80,c:250,water:2500,study:60,steps:8000,limit:10,price:12}});
 let db=blank();
 const merge=d=>Object.assign(blank(),d,{set:Object.assign(blank().set,d&&d.set)});
 try{db=merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -34,7 +34,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmt=(k,o)=>new Date(k+'T12:00').toLocaleDateString('ru-RU',o);
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:0};
 const r1=n=>Math.round(n*10)/10;
-let ui={tpl:false,sel:null,view:'day',pick:null,undo:'',period:7,ex:'',fq:'',rq:'',ready:false,open:-1,cat:'Из моего списка',menu:0,edit:false,tab:'day',date:iso(new Date()),split:'А',equip:'Все',range:30,food:'diary',meal:'Завтрак',grams:100,q:'',off:[]};
+let ui={undoPlan:'',planNote:'',tpl:false,sel:null,view:'day',pick:null,undo:'',period:7,ex:'',fq:'',rq:'',ready:false,open:-1,cat:'Из моего списка',menu:0,edit:false,tab:'day',date:iso(new Date()),split:'А',equip:'Все',range:30,food:'diary',meal:'Завтрак',grams:100,q:'',off:[]};
 
 const blankDay=k=>({type:db.week[new Date(k+'T12:00').getDay()],transport:'car',done:{},sets:{},food:[],water:0,steps:0,akcal:0,mins:0,study:0,smokes:0,weight:0,note:''});
 const example=t=>PLAN[t].map((b,i)=>({id:t+i,from:b[0],to:b[1],title:b[2],tag:b[3]}));
@@ -393,6 +393,40 @@ function pickBg(){const f=document.createElement('input');f.type='file';f.accept
     try{localStorage.setItem(BG,c.toDataURL('image/jpeg',.8));applyBg()}catch(e){alert('Не хватило места для фото. Выберите картинку поменьше.')}};
   img.onerror=()=>alert('Не удалось открыть картинку');img.src=URL.createObjectURL(f.files[0])};f.click()}
 
+// ---------- авторасстановка по свободным окнам ----------
+const DAY_START=420,DAY_END=1380,GAP=10;
+const LENS=[[15,'15 минут'],[30,'30 минут'],[60,'1 час'],[90,'1,5 часа'],[120,'2 часа'],[180,'3 часа']];
+const lenText=m=>(LENS.find(x=>x[0]===m)||[0,m+' мин'])[1];
+function arrange(k){
+  const now=new Date(),today=iso(now);if(k<today)return;
+  let start=DAY_START;
+  if(k===today)start=Math.max(start,Math.ceil((now.getHours()*60+now.getMinutes()+5)/15)*15);
+  const busy=schedule(k).map(b=>[mins(b.from),Math.max(mins(b.to),mins(b.from)+5)]);
+  const snap=JSON.stringify([db.tasks,db.todo]),left=[];let placed=0;
+  for(const t of [...db.todo].sort((a,b)=>b.urgent-a.urgent)){
+    let a=start;
+    for(const [x,y] of [...busy].sort((p,q)=>p[0]-q[0]))if(x<a+t.len+GAP&&y+GAP>a)a=y+GAP;
+    if(a+t.len>DAY_END){left.push(t);continue}
+    busy.push([a,a+t.len]);placed++;
+    db.tasks.push({id:uid(),date:k,title:t.title,from:hhmm(a),to:hhmm(a+t.len),days:[],urgent:t.urgent});
+  }
+  db.todo=left;
+  ui.undoPlan=placed?snap:'';
+  ui.planNote=`Расставлено: ${placed}.`+(left.length?` Не поместилось: ${left.length}, они остались в списке.`:'');
+}
+const unfinished=()=>{const today=iso(new Date()),from=add(today,-14);
+  return db.tasks.filter(t=>!(t.days&&t.days.length)&&!t.moved&&t.date<today&&t.date>=from&&!peek(t.date).done[t.id]&&!db.removed[t.id])};
+function todoCard(){
+  const today=iso(new Date()),old=ui.date===today?unfinished():[];
+  return (old.length?`<section class="hero"><h2>Не сделано раньше: ${old.length}</h2>${old.map(t=>`<div class="row"><div class="grow">${esc(t.title)}<div class="lb">${fmt(t.date,{day:'numeric',month:'short'})}</div></div><button data-a="carry" data-v="${t.id}">Перенести</button><button class="x" data-a="forget" data-v="${t.id}" aria-label="Не переносить">✕</button></div>`).join('')}<button class="on" data-a="carry" data-v="" style="width:100%;margin-top:12px">Перенести всё в список</button></section>`:'')+
+  `<section><h2>Задачи без времени</h2>
+  ${db.todo.map(t=>`<div class="row"><div class="grow">${t.urgent?'🔥 ':''}${esc(t.title)}<div class="lb">${lenText(t.len)}</div></div><button class="x" data-a="tododel" data-v="${t.id}" aria-label="Удалить">✕</button></div>`).join('')}
+  <form class="flex" data-f="todo" style="margin-top:8px"><input name="title" placeholder="Что нужно сделать" required style="flex:1 1 100%"><select name="len" class="grow" aria-label="Сколько займёт">${LENS.map(([v,l])=>`<option value="${v}" ${v===60?'selected':''}>${l}</option>`).join('')}</select><label class="flex"><input type="checkbox" name="urgent" style="width:22px;min-height:22px"> Срочно</label><button class="on" aria-label="Добавить в список">+</button></form>
+  ${db.todo.length?(ui.date>=today?'<button class="on" data-a="arrange" style="width:100%;margin-top:12px">✨ Расставить на этот день</button>':'<p class="lb">Расставить можно на сегодня или вперёд</p>'):''}
+  ${ui.planNote?`<p class="lime" style="margin-top:8px">${ui.planNote}</p>`:''}
+  ${ui.undoPlan?'<button data-a="unplan" style="width:100%;margin-top:8px">↩ Отменить расстановку</button>':''}</section>`;
+}
+
 const V={
 stats(){
   const n=ui.period,keys=span(ui.date,n),a=totals(keys),b=totals(span(add(ui.date,-n),n));
@@ -436,7 +470,7 @@ day(){
    <details><summary>+ Разовое или повторяющееся дело</summary><form class="flex" data-f="task" style="margin-top:12px"><input name="title" placeholder="Своя задача" required style="flex:1 1 100%"><input type="time" name="from" required class="grow" aria-label="Начало"><input type="time" name="to" required class="grow" aria-label="Конец">
    <div class="lb" style="flex:1 1 100%">Повторять (ничего не выбрано = один раз)</div><div class="wd">${WD.map(([n,l])=>`<label><input type="checkbox" name="d${n}"><span>${l}</span></label>`).join('')}</div>
    <label class="wd" style="flex:1 1 100%"><input type="checkbox" data-i="all"><span>Каждый день</span></label><button class="on" style="flex:1 1 100%">Добавить дело</button></form></details></section>
-  `+holiday()+
+  `+todoCard()+holiday()+
   `<section><h2>Самочувствие</h2><div class="moods">${['😞','🙁','😐','🙂','😄'].map((e,i)=>`<button data-a="mood" data-v="${i+1}" class="${d.mood===i+1?'on':''}" aria-label="${i+1} из 5">${e}</button>`).join('')}</div>
    <div class="flex between" style="margin-top:12px"><span>😴 Сон: <b>${d.sleep||0} ч</b></span><span><button data-a="sleep" data-v="-0.5">−</button> <button data-a="sleep" data-v="0.5">+</button></span></div></section>`+levelCard()+
   `<section><h2>Неделя</h2>${chart(week().map(k=>[score(k).all,fmt(k,{weekday:'short'})]),10,'Рост')}<h2 style="margin-top:16px">Сутки</h2>${timeline(list,d.done)}<h2 style="margin-top:16px">35 дней роста</h2>${heat(k=>score(k).all/10,'#c2f261')}</section>
@@ -531,7 +565,7 @@ const ask=(q,v)=>{const a=prompt(q,v);return a===null||a.trim()===''?null:a.trim
 const askNum=(q,o,k)=>{const a=ask(q,o[k]);if(a!==null)o[k]=num(a)};
 
 const A={
-  move:v=>ui.date=add(ui.date,+v), today:()=>ui.date=iso(new Date()),
+  move:v=>{ui.date=add(ui.date,+v);ui.undoPlan='';ui.planNote=''}, today:()=>{ui.date=iso(new Date());ui.undoPlan='';ui.planNote=''},
   type:v=>day().type=v, transport:v=>day().transport=v,
   block:v=>{const d=day();d.done[v]?delete d.done[v]:d.done[v]=1},
   watch:()=>{const d=day();askNum('Шаги',d,'steps');askNum('Активные ккал',d,'akcal');askNum('Минуты нагрузки',d,'mins')},
@@ -559,6 +593,11 @@ const A={
   undo:()=>{[db.tasks,db.removed,db.days]=JSON.parse(ui.undo);ui.undo='';ui.pick=null},
   step:(v,el)=>{const x=db.goals.find(g=>g.id===v).steps.find(x=>x.id===el.dataset.i2);x.done=!x.done},
   unstep:(v,el)=>{const g=db.goals.find(g=>g.id===v);if(confirm('Удалить шаг?'))g.steps=g.steps.filter(x=>x.id!==el.dataset.i2)},
+  arrange:()=>arrange(ui.date),
+  unplan:()=>{[db.tasks,db.todo]=JSON.parse(ui.undoPlan);ui.undoPlan='';ui.planNote=''},
+  tododel:v=>{db.todo=db.todo.filter(t=>t.id!==v)},
+  carry:v=>{for(const t of unfinished().filter(t=>!v||t.id===v)){t.moved=true;db.todo.push({id:uid(),title:t.title,len:Math.max(15,mins(t.to)-mins(t.from)),urgent:!!t.urgent})}ui.undoPlan='';ui.planNote=''},
+  forget:v=>{db.tasks.find(t=>t.id===v).moved=true},
   tpl:()=>ui.tpl=!ui.tpl,
   tpldel:v=>{const t=day().type;if(!confirm('Убрать из шаблона?'))return;freeze(t,db.plans[t]);db.plans[t]=db.plans[t].filter(b=>b.id!==v)},
   tplex:()=>{const t=day().type;freeze(t,db.plans[t]);db.plans[t]=example(t).map(b=>({...b,id:uid()}))},
@@ -596,6 +635,7 @@ const A={
   import:()=>{const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>f.files[0].text().then(t=>{const x=JSON.parse(t);if(!x.days||!x.set)throw 0;if(confirm('Заменить текущие данные?')){db=merge(x);save();render()}}).catch(()=>alert('Это не файл копии'));f.click()}
 };
 const F={
+  todo:f=>{if(!f.title.trim())return false;db.todo.push({id:uid(),title:f.title.trim(),len:+f.len,urgent:!!f.urgent});ui.undoPlan='';ui.planNote=''},
   tpl:f=>{if(f.to<=f.from){alert('Конец должен быть позже начала');return false}const t=day().type;freeze(t,db.plans[t]);
     db.plans[t]=[...db.plans[t],{id:uid(),title:f.title,from:f.from,to:f.to,tag:f.tag}].sort((a,b)=>a.from.localeCompare(b.from))},
   step:f=>{const g=db.goals.find(x=>x.id===f.goal);(g.steps||(g.steps=[])).push({id:uid(),title:f.title,done:false})},
