@@ -16,8 +16,8 @@ const PLAN={
  heal:[['09:00','09:15','Подъём, стакан воды','FIXED'],['10:00','10:40','Прогулка','LIFE'],['11:00','11:20','Растяжка','GYM'],['13:00','13:30','Обед','FIXED'],['16:00','16:30','Чтение','STUDY'],['22:30','22:45','Отбой','FIXED']]};
 // упражнение: id, название, инвентарь, подходы, повторы
 const SPLITS={
- 'А':[['a1','Жим гантелей лёжа на полу','Гантели',4,10],['a2','Тяга гантели в наклоне','Гантели',4,10],['a3','Подтягивания','Турник',3,6],['a4','Степпер, минуты','Степпер',1,15]],
- 'Б':[['b1','Румынская тяга с гантелями','Гантели',4,10],['b2','Жим гантелей стоя','Гантели',4,10],['b3','Махи гирей','Гиря',3,15],['b4','Подтягивания обратным хватом','Турник',3,6]],
+ 'А':[['a1','Жим гантелей лёжа на полу','Гантели',4,10],['a2','Тяга гантели в наклоне','Гантели',4,10],['a3','Подтягивания','Турник',3,6],['c3','Отжимания','Вес тела',3,10],['a4','Степпер','Степпер',1,15]],
+ 'Б':[['b1','Румынская тяга с гантелями','Гантели',4,10],['b2','Жим гантелей стоя','Гантели',4,10],['b3','Махи гирей','Гиря',3,15],['b4','Подтягивания обратным хватом','Турник',3,6],['c3','Отжимания','Вес тела',3,10]],
  'В':[['c1','Гоблет-присед с гирей','Гиря',4,8],['c2','Выпады с гантелями','Гантели',4,8],['c3','Отжимания','Вес тела',3,10],['c4','Планка, секунды','Вес тела',3,30]]};
 
 const KEY='regime.v1';
@@ -133,8 +133,9 @@ function plan([id,,eq,sets,low]){
   }else{r=Math.min(top,p.min+(p.effort==='easy'?2:1));why=p.effort==='easy'?'Было легко: добавляем 2':'Шаг вперёд: добавляем 1'}
   return {w,r,n,top,why,unit};
 }
+const setText=(id,x)=>id==='a4'?x.r+' мин':x.w+'×'+x.r;
 const nextSplit=()=>{const names=Object.keys(SPLITS),k=Object.keys(db.days).filter(k=>k<iso(new Date())&&Object.keys(db.days[k].sets).length).sort().at(-1);
-  if(!k)return 'А';const id=Object.keys(db.days[k].sets)[0],i=names.findIndex(n=>SPLITS[n].some(e=>e[0]===id));return names[(i+1)%names.length]};
+  if(!k)return 'А';const id=Object.keys(db.days[k].sets).find(x=>x!=='c3')||'c3',i=names.findIndex(n=>SPLITS[n].some(e=>e[0]===id));return names[(i+1)%names.length]};
 
 // ---------- расчёт КБЖУ (Миффлин — Сан Жеор) и меню ----------
 const ACT=[[1.2,'Сидячая, без спорта'],[1.375,'1–3 тренировки в неделю'],[1.55,'3–5 тренировок в неделю'],[1.725,'6–7 тренировок в неделю']];
@@ -218,7 +219,7 @@ function totals(keys){
     const list=schedule(k);t.planned+=list.length;
     list.filter(b=>d.done[b.id]).forEach(b=>{t.done++;if(b.tag==='WORK')t.work+=(mins(b.to)-mins(b.from))/60});
     t.study+=d.study/60;t.smokes+=d.smokes;
-    const sets=Object.values(d.sets).flatMap(Object.values);if(sets.length)t.workouts++;
+    const sets=Object.entries(d.sets).flatMap(([id,o])=>Object.values(o).map(x=>id==='a4'?{w:0,r:0}:x));if(sets.length)t.workouts++;
     sets.forEach(x=>{t.sets++;t.reps+=x.r;t.volume+=x.w*x.r});
     if(d.steps){t.steps+=d.steps;t.stepDays++}
     if(d.food.length){t.foodDays++;t.kcal+=d.food.reduce((a,x)=>a+x.n[0],0);t.prot+=d.food.reduce((a,x)=>a+x.n[1],0)}
@@ -256,7 +257,7 @@ function weightCard(keys){
   <div class="flex" style="margin-top:10px"><button class="grow" data-a="weight">+ Вес</button><button class="grow" data-a="waist">+ Талия</button><button class="grow out" data-a="target">Цель${target?': '+target+' кг':''}</button></div></section>`;
 }
 function exerciseCard(){
-  const rows=Object.values(SPLITS).flat().map(([id,name,eq])=>{
+  const rows=[...new Map(Object.values(SPLITS).flat().map(e=>[e[0],e])).values()].map(([id,name,eq])=>{
     const h=Object.keys(db.days).filter(k=>k<=ui.date&&db.days[k].sets[id]).sort().map(k=>{const a=Object.values(db.days[k].sets[id]);return {k,w:Math.max(...a.map(x=>x.w)),r:Math.max(...a.map(x=>x.r)),total:a.reduce((q,x)=>q+x.r,0)}});
     if(!h.length)return '';
     const weighted=h.some(x=>x.w>0),val=x=>weighted?x.w:x.total,unit=weighted?'кг':id==='c4'?'сек':id==='a4'?'мин':'повт';
@@ -465,7 +466,7 @@ fit(){
   const w=ws.length?db.days[ws.at(-1)].weight:0,delta=ws.length?r1(w-db.days[ws[0]].weight):0;
   const from=ui.range?add(ui.date,1-ui.range):'';
   const hist=Object.keys(db.days).filter(k=>k>=from&&k<=ui.date&&Object.keys(db.days[k].sets).length).sort();
-  const reps=k=>Object.values(db.days[k].sets).flatMap(Object.values).reduce((a,x)=>a+x.r,0);
+  const reps=k=>Object.entries(db.days[k].sets).filter(e=>e[0]!=='a4').flatMap(e=>Object.values(e[1])).reduce((a,x)=>a+x.r,0);
   const list=SPLITS[ui.split].filter(e=>ui.equip==='Все'||e[2]===ui.equip);
   return head(`Форма <s>· сплит ${ui.split}</s>`,'гантели · гиря · турник · степпер',`<button class="mono lime" data-a="weight" style="border-color:var(--lime)">Вес: ${w||'—'} кг (${delta>0?'+':''}${delta})</button>`)+
   `<section><p class="lb" style="margin-bottom:8px">Программа сама подбирает вес и повторы по вашим результатам. По очереди следующий: сплит ${nextSplit()}. При резкой боли остановитесь.</p>${seg('split',ui.split,Object.keys(SPLITS).map(s=>[s,'Сплит '+s]))}</section>
@@ -477,10 +478,10 @@ fit(){
     const prev=Object.keys(db.days).filter(k=>k<ui.date&&db.days[k].sets[id]&&Object.keys(db.days[k].sets[id]).length).sort().at(-1);
     const t=plan(SPLITS[ui.split].find(e=>e[0]===id));n=t.n;
     const last=Object.values(d.sets[id]||{}).at(-1)||t,eff=(d.effort||{})[id];
-    return `<div class="ex"><div><b>${name}</b><div class="lb">${eq} · диапазон ${r}–${t.top}${prev?` · прошлый раз ${Object.values(db.days[prev].sets[id]).map(x=>x.w+'×'+x.r).join(', ')}`:''}</div>
-     <div class="today"><b class="lime">Сегодня: ${n} × ${t.r}${t.w?' · '+t.w+' кг':''}</b><div class="lb">${t.why}</div></div>
-     <div class="flex" style="margin-top:8px"><label class="lb">кг <input id="w-${id}" inputmode="decimal" value="${last.w}" style="width:70px"></label><label class="lb">повт <input id="r-${id}" inputmode="numeric" value="${last.r}" style="width:70px"></label></div></div>
-     <div class="sets">${[...Array(n)].map((_,i)=>{const x=d.sets[id]&&d.sets[id][i];return `<button data-a="set" data-v="${id}" data-i2="${i}" class="${x?'on':''}">${x?x.w+'×'+x.r:'[ ]'}<br>подх. ${i+1}</button>`}).join('')}</div>${d.sets[id]?`<div><div class="lb" style="margin-bottom:6px">Как прошло?</div>${seg('effort',eff,[['easy','Легко'],['ok','Нормально'],['hard','Тяжело']]).replaceAll('data-v="',`data-i2="${id}" data-v="`)}</div>`:''}</div>`}).join('')||'<span class="lb">В этом сплите нет такого инвентаря</span>'}</section>`;
+    return `<div class="ex"><div><b>${name}</b><div class="lb">${eq} · диапазон ${r}–${t.top}${id==='a4'?' мин':''}${prev?` · прошлый раз ${Object.values(db.days[prev].sets[id]).map(x=>setText(id,x)).join(', ')}`:''}</div>
+     <div class="today"><b class="lime">Сегодня: ${id==='a4'?t.r+' мин':n+' × '+t.r+(t.w?' · '+t.w+' кг':'')}</b><div class="lb">${t.why}</div></div>
+     <div class="flex" style="margin-top:8px">${id==='a4'?`<input type="hidden" id="w-${id}" value="0">`:`<label class="lb">кг <input id="w-${id}" inputmode="decimal" value="${last.w}" style="width:70px"></label>`}<label class="lb">${id==='a4'?'минуты':'повт'} <input id="r-${id}" inputmode="numeric" value="${last.r}" style="width:70px"></label></div></div>
+     <div class="sets">${[...Array(n)].map((_,i)=>{const x=d.sets[id]&&d.sets[id][i];return `<button data-a="set" data-v="${id}" data-i2="${i}" class="${x?'on':''}">${x?setText(id,x):'[ ]'}<br>${id==='a4'?'сделано':'подх. '+(i+1)}</button>`}).join('')}</div>${d.sets[id]?`<div><div class="lb" style="margin-bottom:6px">Как прошло?</div>${seg('effort',eff,[['easy','Легко'],['ok','Нормально'],['hard','Тяжело']]).replaceAll('data-v="',`data-i2="${id}" data-v="`)}</div>`:''}</div>`}).join('')||'<span class="lb">В этом сплите нет такого инвентаря</span>'}</section>`;
 },
 smoke(){
   const d=peek(ui.date),S=db.set,keys=Object.keys(db.days).sort();
@@ -581,7 +582,7 @@ const A={
   fridge:v=>db.fridge=db.fridge.includes(v)?db.fridge.filter(x=>x!==v):[...db.fridge,v],
   split:v=>ui.split=v, range:v=>ui.range=+v, equip:v=>ui.equip=v,
   weight:()=>askNum('Вес, кг',day(),'weight'),
-  set:(v,el)=>{const d=day(),i=el.dataset.i2,s=d.sets[v]||{};if(s[i])delete s[i];else startTimer('rest',v[0]==='c'&&v!=='c1'&&v!=='c2'?60:90),s[i]={w:num(document.getElementById('w-'+v).value),r:num(document.getElementById('r-'+v).value)};Object.keys(s).length?d.sets[v]=s:delete d.sets[v]},
+  set:(v,el)=>{const d=day(),i=el.dataset.i2,s=d.sets[v]||{};if(s[i])delete s[i];else v==='a4'||startTimer('rest',v[0]==='c'&&v!=='c1'&&v!=='c2'?60:90),s[i]={w:num(document.getElementById('w-'+v).value),r:num(document.getElementById('r-'+v).value)};Object.keys(s).length?d.sets[v]=s:delete d.sets[v]},
   smoke:v=>{const d=day();d.smokes=Math.max(0,d.smokes+ +v)},
   smokeset:()=>{askNum('Лимит сигарет в день',db.set,'limit');askNum('Цена одной сигареты, ₽',db.set,'price')},
   study:v=>{const d=day();d.study=Math.max(0,d.study+ +v)},

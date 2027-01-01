@@ -174,6 +174,22 @@ details summary{list-style:none;padding:12px;text-align:center;border:1px dashed
 #sheet>div{width:100%;max-width:600px;margin:auto auto 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;border:1px solid #ffffff30;background:#141418e6;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);max-height:92vh;overflow:auto;animation:up .25s}
 .gram{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.gram input{width:130px;font-size:40px;font-weight:800;text-align:center;background:none;border:0;border-bottom:2px solid var(--acc)}.gram button{min-width:64px}
 #sheet input[type=range]{width:100%;accent-color:var(--acc);border:0;background:none;margin:8px 0}
+
+/* v13: крупнее иерархия, прозрачнее стекло, заметнее свет */
+body{font-size:16px}
+header h1{font-size:34px;line-height:1.05;text-shadow:0 2px 16px #000a}
+section h2{font-size:19px}.lb{font-size:13px}.tile .lb{font-size:11px}.tile b{font-size:26px}
+.big{font-size:64px}.nexttitle{font-size:21px}nav button{font-size:10px;letter-spacing:.02em}
+header{padding-top:24px}
+body[data-theme] section{background:linear-gradient(145deg,#ffffff24,#ffffff0a 35%,#00000026);border-color:#ffffff33;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+body[data-theme] #app>header+section,body[data-theme] section.hero{position:relative;overflow:hidden;padding:24px 16px;border-color:color-mix(in srgb,var(--acc) 65%,#fff3);box-shadow:inset 0 1px 0 #ffffff55,0 16px 48px color-mix(in srgb,var(--acc) 35%,transparent)}
+#app>header+section:before,section.hero:before{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;pointer-events:none;background:linear-gradient(100deg,transparent,#ffffff24,transparent);animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{55%,100%{left:120%}}
+body:after{background:radial-gradient(260px at 20% 22%,color-mix(in srgb,var(--acc) 70%,transparent),transparent),radial-gradient(300px at 82% 68%,color-mix(in srgb,var(--a1) 55%,transparent),transparent),radial-gradient(240px at 75% 14%,#5a8cff70,transparent);animation-duration:9s}
+main:after{width:360px;height:360px;margin:-180px;background:radial-gradient(#ffffff2e,transparent 65%)}
+form[data-f=profile]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form[data-f=profile]>*{width:100%}form[data-f=profile]>[style]{grid-column:1/-1}
+.tiles[style*="--n:4"] .tile{padding:12px 6px}.tiles[style*="--n:4"] .tile b{font-size:20px}
+header h1{font-size:30px}
 </style></head>
 <body><main id="app"></main><nav id="nav"></nav>
 <script src="app.js"></script>
