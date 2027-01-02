@@ -453,7 +453,6 @@ const LAKE=(()=>{let n=7;const rnd=()=>(n=(n*73+41)%997)/997;
   return `<svg class="lake" viewBox="0 0 400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16233c"/><stop offset="1" stop-color="#93abc6"/></linearGradient><linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48607d" stop-opacity=".3"/><stop offset="1" stop-color="#080d15"/></linearGradient></defs><rect width="400" height="320" fill="url(#sky)"/>${land}<rect y="318" width="400" height="202" fill="#1b2a3d"/><g transform="matrix(1 0 0 -.6 0 509)" opacity=".5">${land}</g><rect y="318" width="400" height="202" fill="url(#lk)"/>${[...Array(16)].map((_,i)=>`<rect x="${Math.round(rnd()*340)}" y="${332+i*11}" width="${Math.round(30+rnd()*80)}" height="1" fill="#cfe0f5" opacity=".2"/>`).join('')}</svg>`})();
 const ring100=v=>`<svg class="sc" viewBox="0 0 100 100" role="img" aria-label="Оценка дня ${v} из 100"><circle cx="50" cy="50" r="43" stroke="#ffffff33"/>${v?`<circle cx="50" cy="50" r="43" stroke="#ff6a00" stroke-linecap="round" stroke-dasharray="${270*v/100} 300" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="61">${v}</text></svg>`;
 const waterGoal=d=>db.set.water+(d.type==='train'?500:0);
-const protein=d=>Math.round(d.food.reduce((a,x)=>a+x.n[1],0)+(d.prot||0));
 const splitOf=d=>{const names=Object.keys(SPLITS),id=Object.keys(d.sets).filter(x=>Object.keys(d.sets[x]).length).find(x=>x!=='c3');return id?names.find(n=>SPLITS[n].some(e=>e[0]===id)):''};
 function tomorrow(){
   const names=Object.keys(SPLITS),d=peek(ui.date),today=splitOf(d)||(Object.keys(d.sets.c3||{}).length?ui.split:'');
@@ -464,7 +463,7 @@ function tomorrow(){
 function fitScene(d){
   const all=SPLITS[ui.split],total=all.reduce((a,e)=>a+e[3],0),n=all.reduce((a,e)=>a+Math.min(e[3],Object.keys(d.sets[e[0]]||{}).length),0);
   const lit=musSets([ui.date]),week=musSets([0,1,2,3,4,5,6].map(i=>add(ui.date,-i)));
-  const score=Math.round(n/total*70+clamp(d.water/waterGoal(d))*15+clamp(protein(d)/db.set.p)*15);
+  const score=Math.round(n/total*80+clamp(d.water/waterGoal(d))*20);
   const next=all.find(e=>Object.keys(d.sets[e[0]]||{}).length<e[3]),nm=g=>GROUPS.find(x=>x[0]===g)[1].toLowerCase();
   const title=score>=100?'Всё сделано.':!next?'Тренировка<br><i>сделана.</i>':n?`Подходов: ${n}.<br><i>Дальше ${nm(MUS[next[0]][0])}.</i>`:`Сегодня<br><i>сплит ${ui.split}.</i>`;
   const lag=GROUPS.map(([g,name,t])=>[name,week[g]||0,t]).filter(x=>x[1]<x[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0];
@@ -473,11 +472,8 @@ function fitScene(d){
   return {html,week:`<section><h2>Мышцы за 7 дней</h2>${GROUPS.map(([g,name,t])=>`<div class="mg"><span>${name}</span><div class="bar"><i style="width:${clamp((week[g]||0)/t)*100}%"></i></div><em>${week[g]||0} из ${t}</em></div>`).join('')}</section>`};
 }
 function fuel(d){
-  const goal=waterGoal(d),p=protein(d),part=clamp(d.water/goal),y=66-part*58;
-  return `<section><div class="tiles" style="--n:2">
-  <div class="tile fuel"><svg viewBox="0 0 60 70" aria-hidden="true"><defs><clipPath id="gl"><path d="M8 4h44l-6 62H14Z"/></clipPath></defs><rect x="0" y="${y}" width="60" height="${70-y}" fill="#2f8cff" clip-path="url(#gl)"/><path d="M8 4h44l-6 62H14Z" fill="none" stroke="#cfe6ff" stroke-width="2"/></svg><b>${Math.round(d.water/250*10)/10} из ${Math.round(goal/250*10)/10}</b><span class="lb">стаканов воды</span><div class="flex"><button data-a="water" data-v="-250" aria-label="Убрать стакан">−</button><button data-a="water" data-v="250" class="grow">+1 стакан</button></div></div>
-  <div class="tile fuel"><svg viewBox="0 0 90 70" aria-hidden="true"><ellipse cx="45" cy="38" rx="42" ry="28" fill="#1b1b20" stroke="#6a6a75" stroke-width="2"/><path d="M18 34q12-18 30-8-6 20-30 8Z" fill="#b86a30"/><ellipse cx="60" cy="30" rx="13" ry="10" fill="#fff"/><circle cx="60" cy="30" r="5" fill="#ffb300"/><g fill="#5cae45"><circle cx="46" cy="50" r="7"/><circle cx="57" cy="52" r="6"/><circle cx="36" cy="52" r="5"/></g></svg><b>${p} из ${db.set.p} г</b><span class="lb">белок</span><div class="flex"><button data-a="prot" data-v="-30" aria-label="Убрать 30 граммов">−</button><button data-a="prot" data-v="30" class="grow">+30 г</button></div></div></div>
-  <p class="lb" style="margin-top:8px">Белок из дневника питания считается сам</p></section>`;
+  const goal=waterGoal(d),part=clamp(d.water/goal),y=66-part*58;
+  return `<section class="water"><svg viewBox="0 0 60 70" aria-hidden="true"><defs><clipPath id="gl"><path d="M8 4h44l-6 62H14Z"/></clipPath></defs><rect x="0" y="${y}" width="60" height="${70-y}" fill="#2f8cff" clip-path="url(#gl)"/><path d="M8 4h44l-6 62H14Z" fill="none" stroke="#cfe6ff" stroke-width="2"/></svg><b>${d.water} из ${goal} мл</b><span class="lb">вода · 1 стакан = 250 мл</span><div class="flex"><button data-a="water" data-v="-250" aria-label="Убрать 250 мл">−250 мл</button><button data-a="water" data-v="250" class="grow">+1 стакан · 250 мл</button></div></section>`;
 }
 function exCard([id,name,eq,,r],d){
   const prev=Object.keys(db.days).filter(k=>k<ui.date&&db.days[k].sets[id]&&Object.keys(db.days[k].sets[id]).length).sort().at(-1);
@@ -502,7 +498,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .mg{display:grid;grid-template-columns:96px 1fr 60px;gap:8px;align-items:center;padding:5px 0;font-size:13px}.mg .bar{margin:0;height:7px}.mg em{font-style:normal;color:#a5a5ae;text-align:right;font-size:12px}
 .steps{margin-top:10px;column-gap:8px}.st{display:flex;align-items:center}.st button{width:32px;padding:0;border-radius:10px}.st input{width:44px;text-align:center;padding:8px 2px}.st{gap:3px}.st small{color:#a5a5ae;font-size:11px}
 .pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px;margin-top:10px}.pills button{border-radius:14px;font-weight:800;font-size:16px;min-height:48px;padding:4px}.pills button small{display:block;font-size:10px;font-weight:600}.pills button.on{background:linear-gradient(#ff9a36,#ff4d00);border-color:#ffab55;color:#1a0800}
-.fuel{text-align:center}.fuel>svg{display:block;margin:0 auto 6px;height:66px;max-width:100%}.fuel b{font-size:19px}.fuel .flex{margin-top:8px;flex-wrap:nowrap;gap:4px}.fuel button{border-radius:12px;padding:6px 8px;font-size:14px}
+section.water{text-align:center}.water>svg{display:block;margin:0 auto 6px;height:70px;width:60px}.water>b{display:block;font-size:24px}.water .flex{margin-top:10px;flex-wrap:nowrap}.water button{border-radius:12px}
 </style>`);
 
 const V={
@@ -694,7 +690,6 @@ const A={
   fridge:v=>db.fridge=db.fridge.includes(v)?db.fridge.filter(x=>x!==v):[...db.fridge,v],
   adj:(v,el)=>{const a=ui.adj[v]||(ui.adj[v]={w:num(document.getElementById('w-'+v).value),r:num(document.getElementById('r-'+v).value)});const k=el.dataset.i2;a[k]=Math.max(0,r1(num(document.getElementById(k+'-'+v).value)+ +el.dataset.by))},
   tmr:()=>ui.tmr=!ui.tmr,
-  prot:v=>{const d=day();d.prot=Math.max(0,(d.prot||0)+ +v)},
   split:v=>{ui.split=v;ui.adj={}}, range:v=>ui.range=+v, equip:v=>ui.equip=v,
   weight:()=>askNum('Вес, кг',day(),'weight'),
   set:(v,el)=>{const d=day(),i=el.dataset.i2,s=d.sets[v]||{};if(s[i])delete s[i];else v==='a4'||startTimer('rest',v[0]==='c'&&v!=='c1'&&v!=='c2'?60:90),s[i]={w:num(document.getElementById('w-'+v).value),r:num(document.getElementById('r-'+v).value)};Object.keys(s).length?d.sets[v]=s:delete d.sets[v];delete ui.adj[v]},
@@ -759,7 +754,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tab){ui.tab=b.dataset.tab;if(ui.tab==='fit')ui.split=nextSplit();render();scrollTo(0,0);return}
   const a=b.dataset.a;if(!a)return;
-  const fresh=['block','set','habit'].includes(a)&&!/\b(ok|on)\b/.test(b.className)||(a==='water'||a==='prot')&&+b.dataset.v>0;
+  const fresh=['block','set','habit'].includes(a)&&!/\b(ok|on)\b/.test(b.className)||a==='water'&&+b.dataset.v>0;
   if(fresh) burst(e.clientX,e.clientY);
   A[a](b.dataset.v,b);save();render();
 });
